@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>创业情报周报 — 2026-W48</title>
+  <style>
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB',
+               'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
+  background: #f0f4f8;
+  color: #1a202c;
+  line-height: 1.7;
+  font-size: 15px;
+}
+a { color: inherit; text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ── Header ── */
+.header {
+  background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #312e81 100%);
+  color: white;
+  padding: 20px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.4);
+}
+.header-left { display: flex; align-items: center; gap: 16px; }
+.header-logo { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.5px; }
+.header-logo span { color: #a5b4fc; }
+.header-date { font-size: 0.85rem; background: rgba(255,255,255,0.1); padding: 4px 12px;
+  border-radius: 20px; color: rgba(255,255,255,0.8); }
+.header-nav a {
+  color: rgba(255,255,255,0.75); font-size: 0.85rem;
+  padding: 5px 14px; border-radius: 20px;
+  border: 1px solid rgba(255,255,255,0.2);
+  margin-left: 8px; transition: all 0.2s;
+}
+.header-nav a:hover { background: rgba(255,255,255,0.12); text-decoration: none; }
+.header-nav a.active { background: rgba(165,180,252,0.2); border-color: #a5b4fc; color: white; }
+
+/* ── Layout ── */
+.layout {
+  display: flex;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 28px 20px;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+/* ── Sidebar ── */
+.sidebar {
+  width: 190px;
+  flex-shrink: 0;
+  position: sticky;
+  top: 80px;
+}
+.sidebar-box {
+  background: white;
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+}
+.sidebar-box h3 {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #94a3b8;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #f1f5f9;
+}
+.sidebar-box a {
+  display: flex; align-items: center; gap: 7px;
+  padding: 7px 10px; border-radius: 8px;
+  font-size: 0.82rem; color: #475569;
+  margin-bottom: 2px; transition: all 0.15s;
+}
+.sidebar-box a:hover { background: #f8fafc; color: #1e293b; text-decoration: none; }
+.sidebar-box a .dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* ── Main ── */
+.main { flex: 1; min-width: 0; }
+section { margin-bottom: 24px; }
+
+/* ── Card base ── */
+.card {
+  background: white; border-radius: 14px;
+  padding: 24px; box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+}
+
+/* ── Summary ── */
+.summary-card { border-left: 4px solid #6366f1; }
+.section-title {
+  font-size: 1rem; font-weight: 700; color: #1e293b;
+  margin-bottom: 14px; display: flex; align-items: center; gap: 8px;
+}
+.summary-text { font-size: 0.925rem; color: #334155; line-height: 1.8; }
+
+/* ── Top 3 ── */
+.picks-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.pick-card {
+  background: white; border-radius: 12px; padding: 18px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+  border-top: 3px solid #e2e8f0;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.pick-card:hover { transform: translateY(-2px); box-shadow: 0 4px 16px rgba(0,0,0,0.1); }
+.pick-card:nth-child(1) { border-top-color: #f6ad55; }
+.pick-card:nth-child(2) { border-top-color: #a0aec0; }
+.pick-card:nth-child(3) { border-top-color: #c05621; }
+.pick-medal { font-size: 1.8rem; line-height: 1; margin-bottom: 10px; }
+.pick-industry { font-size: 0.72rem; color: #94a3b8; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em; }
+.pick-title { font-size: 0.95rem; font-weight: 700; color: #1e293b; margin-bottom: 8px; }
+.pick-reason { font-size: 0.8rem; color: #64748b; line-height: 1.6; }
+
+/* ── News ── */
+.news-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.news-col-title {
+  font-size: 0.875rem; font-weight: 600; color: #374151;
+  margin-bottom: 12px; padding-bottom: 8px;
+  border-bottom: 2px solid #f1f5f9;
+  display: flex; align-items: center; gap: 6px;
+}
+.news-item {
+  display: flex; gap: 10px; align-items: flex-start;
+  padding: 9px 0; border-bottom: 1px solid #f8fafc;
+}
+.news-item:last-child { border-bottom: none; }
+.news-num { font-size: 0.72rem; color: #cbd5e1; font-weight: 700; min-width: 18px; padding-top: 2px; }
+.news-body { flex: 1; }
+.news-title-link { font-size: 0.85rem; color: #1e293b; display: block; margin-bottom: 2px; }
+.news-title-link:hover { color: #6366f1; text-decoration: none; }
+.news-meta { font-size: 0.72rem; color: #94a3b8; display: flex; gap: 8px; align-items: center; }
+.news-source-badge {
+  background: #f1f5f9; padding: 1px 7px; border-radius: 10px; color: #64748b;
+}
+.news-hot { color: #f87171; }
+.news-date { color: #94a3b8; font-size: 0.7rem; }
+
+/* ── Industry card ── */
+.industry-card {
+  background: white; border-radius: 14px; padding: 24px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+  border-left: 4px solid #e2e8f0;
+  margin-bottom: 20px;
+}
+.industry-header {
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 16px; flex-wrap: wrap;
+}
+.industry-emoji { font-size: 1.6rem; }
+.industry-name { font-size: 1.15rem; font-weight: 700; color: #0f172a; }
+.industry-meta-row {
+  background: #f8fafc; border-radius: 10px; padding: 14px 16px;
+  margin-bottom: 16px;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+}
+.meta-block .meta-label {
+  font-size: 0.7rem; color: #94a3b8; margin-bottom: 3px;
+  text-transform: uppercase; letter-spacing: 0.05em;
+}
+.meta-block .meta-value { font-size: 0.85rem; color: #334155; }
+
+.opps-title { font-size: 0.875rem; font-weight: 600; color: #475569; margin-bottom: 12px; }
+
+/* ── Opportunity card ── */
+.opp-card {
+  border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px;
+  margin-bottom: 12px; transition: border-color 0.2s;
+}
+.opp-card:hover { border-color: #c7d2fe; }
+.opp-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.opp-title { font-size: 0.95rem; font-weight: 700; color: #1e293b; }
+.opp-tags { display: flex; gap: 5px; flex-shrink: 0; }
+.tag {
+  font-size: 0.68rem; padding: 2px 8px; border-radius: 10px;
+  font-weight: 600; white-space: nowrap;
+}
+.opp-desc { font-size: 0.855rem; color: #475569; line-height: 1.75; margin-bottom: 12px; }
+.opp-details { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.detail-item { background: #f8fafc; border-radius: 7px; padding: 8px 10px; }
+.detail-item.action { grid-column: span 2; background: #eff6ff; border-left: 3px solid #3b82f6; }
+.detail-label { font-size: 0.68rem; color: #94a3b8; margin-bottom: 2px; text-transform: uppercase; letter-spacing: 0.05em; }
+.detail-value { font-size: 0.82rem; color: #334155; }
+.detail-item.action .detail-label { color: #3b82f6; }
+.detail-item.action .detail-value { color: #1d4ed8; font-weight: 500; }
+
+.watch-out {
+  background: #fff7ed; border-radius: 8px; padding: 10px 14px;
+  font-size: 0.82rem; color: #92400e; margin-top: 12px;
+  border-left: 3px solid #f59e0b;
+}
+
+/* ── Market badge ── */
+.market-badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 9px; border-radius: 20px; font-size: 0.72rem;
+  font-weight: 700; letter-spacing: 0.02em; margin-left: auto;
+}
+.market-badge.up { background: #dcfce7; color: #166534; }
+.market-badge.down { background: #fee2e2; color: #991b1b; }
+.market-badge.flat { background: #f1f5f9; color: #64748b; }
+.market-badge .badge-etf { opacity: 0.7; font-weight: 500; margin-right: 2px; }
+.sparkline-wrap { margin-left: 8px; opacity: 0.8; }
+
+/* ── Filter bar ── */
+.filter-bar {
+  background: white; border-radius: 14px; padding: 14px 18px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.07); margin-bottom: 20px;
+  display: flex; flex-wrap: wrap; gap: 7px; align-items: center;
+}
+.filter-label {
+  font-size: 0.72rem; color: #94a3b8; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.08em; margin-right: 4px;
+}
+.filter-btn {
+  padding: 4px 12px; border-radius: 20px; border: 1px solid #e2e8f0;
+  background: white; cursor: pointer; font-size: 0.78rem; color: #475569;
+  font-family: inherit; transition: all 0.15s; white-space: nowrap;
+}
+.filter-btn:hover { background: #f8fafc; border-color: #c7d2fe; color: #4338ca; }
+.filter-btn.active { background: #eef2ff; border-color: #6366f1; color: #4338ca; font-weight: 600; }
+.filter-btn.preset { background: #f0fdf4; border-color: #86efac; color: #166534; }
+.filter-btn.preset.active { background: #dcfce7; border-color: #4ade80; }
+.industry-card.hidden-industry { display: none; }
+
+/* ── Funding sidebar ── */
+.funding-item {
+  padding: 8px 0; border-bottom: 1px solid #f1f5f9;
+  font-size: 0.8rem;
+}
+.funding-item:last-child { border-bottom: none; }
+.funding-title { color: #1e293b; margin-bottom: 3px; line-height: 1.4; }
+.funding-title a { color: inherit; }
+.funding-title a:hover { color: #6366f1; text-decoration: none; }
+.funding-meta { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.funding-amount { font-weight: 700; color: #059669; font-size: 0.75rem; }
+.funding-tag {
+  background: #f1f5f9; color: #64748b; padding: 1px 7px;
+  border-radius: 10px; font-size: 0.68rem;
+}
+.funding-source { color: #94a3b8; font-size: 0.68rem; }
+
+/* ── AI Chat ── */
+.chat-btn {
+  position: fixed; bottom: 28px; right: 28px; z-index: 1000;
+  width: 56px; height: 56px; border-radius: 50%;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  color: white; font-size: 1.4rem; border: none; cursor: pointer;
+  box-shadow: 0 4px 20px rgba(99,102,241,0.5);
+  display: flex; align-items: center; justify-content: center;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.chat-btn:hover { transform: scale(1.08); box-shadow: 0 6px 28px rgba(99,102,241,0.6); }
+
+.chat-panel {
+  position: fixed; right: 0; top: 0; bottom: 0; z-index: 1001;
+  width: 380px; max-width: 100vw;
+  background: #0f172a; display: flex; flex-direction: column;
+  box-shadow: -4px 0 32px rgba(0,0,0,0.4);
+  transform: translateX(100%); transition: transform 0.3s cubic-bezier(.4,0,.2,1);
+}
+.chat-panel.open { transform: translateX(0); }
+.chat-header {
+  padding: 16px 18px; background: #1e1b4b;
+  display: flex; align-items: center; justify-content: space-between;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  flex-shrink: 0;
+}
+.chat-header-title { color: white; font-weight: 700; font-size: 0.95rem; display: flex; align-items: center; gap: 8px; }
+.chat-header-sub { color: #a5b4fc; font-size: 0.72rem; margin-top: 1px; }
+.chat-close {
+  background: none; border: none; color: rgba(255,255,255,0.5);
+  font-size: 1.3rem; cursor: pointer; padding: 4px 8px; border-radius: 6px;
+}
+.chat-close:hover { background: rgba(255,255,255,0.1); color: white; }
+.chat-messages {
+  flex: 1; overflow-y: auto; padding: 16px;
+  display: flex; flex-direction: column; gap: 12px;
+  scrollbar-width: thin; scrollbar-color: #334155 transparent;
+}
+.chat-msg { display: flex; gap: 8px; align-items: flex-start; max-width: 100%; }
+.chat-msg.user { flex-direction: row-reverse; }
+.chat-avatar {
+  width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.8rem;
+}
+.chat-msg.user .chat-avatar { background: #6366f1; }
+.chat-msg.ai .chat-avatar { background: #1e293b; border: 1px solid #334155; }
+.chat-bubble {
+  padding: 10px 14px; border-radius: 14px; font-size: 0.83rem;
+  line-height: 1.65; max-width: calc(100% - 44px);
+}
+.chat-msg.user .chat-bubble {
+  background: #6366f1; color: white; border-bottom-right-radius: 4px;
+}
+.chat-msg.ai .chat-bubble {
+  background: #1e293b; color: #e2e8f0; border-bottom-left-radius: 4px;
+  white-space: pre-wrap;
+}
+.chat-msg.ai .chat-bubble.loading { color: #64748b; }
+.chat-suggestions {
+  padding: 0 16px 12px; display: flex; flex-wrap: wrap; gap: 6px; flex-shrink: 0;
+}
+.chat-sugg {
+  background: #1e293b; border: 1px solid #334155; color: #94a3b8;
+  padding: 5px 11px; border-radius: 20px; font-size: 0.73rem;
+  cursor: pointer; font-family: inherit; transition: all 0.15s;
+}
+.chat-sugg:hover { border-color: #6366f1; color: #a5b4fc; background: #1e1b4b; }
+.chat-input-row {
+  padding: 12px 14px; border-top: 1px solid rgba(255,255,255,0.06);
+  display: flex; gap: 8px; flex-shrink: 0;
+}
+.chat-input {
+  flex: 1; background: #1e293b; border: 1px solid #334155; border-radius: 22px;
+  padding: 9px 16px; color: white; font-size: 0.85rem; font-family: inherit;
+  outline: none; resize: none; max-height: 100px; line-height: 1.4;
+}
+.chat-input:focus { border-color: #6366f1; }
+.chat-input::placeholder { color: #475569; }
+.chat-send {
+  width: 38px; height: 38px; border-radius: 50%; background: #6366f1;
+  border: none; color: white; cursor: pointer; font-size: 1rem;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  transition: background 0.15s;
+}
+.chat-send:hover { background: #4f46e5; }
+.chat-send:disabled { background: #334155; cursor: not-allowed; }
+.chat-key-prompt {
+  padding: 20px; color: #94a3b8; font-size: 0.83rem; text-align: center;
+}
+.chat-key-input {
+  width: 100%; margin-top: 10px; background: #1e293b; border: 1px solid #334155;
+  border-radius: 8px; padding: 8px 12px; color: white; font-size: 0.83rem;
+  font-family: inherit; outline: none;
+}
+.chat-key-input:focus { border-color: #6366f1; }
+.chat-key-save {
+  margin-top: 8px; width: 100%; padding: 8px; background: #6366f1;
+  border: none; border-radius: 8px; color: white; cursor: pointer;
+  font-size: 0.83rem; font-family: inherit;
+}
+
+/* ── Footer ── */
+.footer {
+  text-align: center; padding: 32px 20px;
+  font-size: 0.8rem; color: #94a3b8;
+}
+.footer a { color: #6366f1; }
+
+/* ── Mobile ── */
+@media (max-width: 900px) {
+  .layout { flex-direction: column; padding: 16px; }
+  .sidebar { width: 100%; position: static; }
+  .sidebar-box { display: flex; flex-wrap: wrap; gap: 6px; }
+  .sidebar-box h3 { width: 100%; }
+  .sidebar-box a { margin-bottom: 0; }
+  .picks-grid { grid-template-columns: 1fr; }
+  .news-grid { grid-template-columns: 1fr; }
+  .opp-details { grid-template-columns: 1fr; }
+  .detail-item.action { grid-column: span 1; }
+  .industry-meta-row { grid-template-columns: 1fr; }
+}
+
+.signal-card {background:white;border-radius:10px;padding:16px;margin-bottom:12px;box-shadow:0 1px 4px rgba(0,0,0,0.07)}
+.signal-header {display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.signal-name {font-size:0.9rem;font-weight:700;color:#1e293b}
+.signal-days {font-size:0.75rem;background:#dbeafe;color:#1e40af;padding:2px 10px;border-radius:20px;font-weight:600}
+.signal-bar {height:6px;background:#f1f5f9;border-radius:3px;margin-bottom:8px}
+.signal-fill {height:100%;background:linear-gradient(90deg,#6366f1,#8b5cf6);border-radius:3px}
+.signal-insight {font-size:0.84rem;color:#475569;margin-bottom:6px}
+.signal-industries {font-size:0.75rem;color:#94a3b8}
+  </style>
+</head>
+<body>
+<header class="header">
+  <div class="header-left">
+    <div class="header-logo">🧠 创业情报<span>雷达</span></div>
+    <span class="header-date">2026-W48 · 周报</span>
+  </div>
+  <nav class="header-nav">
+    <a href="index.html">最新日报</a>
+    <a href="archive.html">归档</a>
+  </nav>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sidebar-box">
+      <h3>本页导航</h3>
+      <a href="#summary">📊 总结</a>
+      <a href="#signals">📡 强信号</a>
+      <a href="#top5">🏆 TOP 5 机会</a>
+      <a href="#ai-dive">🔬 AI 深度</a>
+      <a href="#industry">💡 行业洞见</a>
+      <a href="#next">🔭 下期预判</a>
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <section id="summary">
+      <div class="card summary-card">
+        <div class="section-title">📊 本周趋势总结</div>
+        <p class="summary-text">本周（11月30日至12月6日）AI创业生态全面进入「应用层深水区」，从基础设施竞争转向场景落地与商业验证双轨并行。RSI能力评测体系的出现标志着AI能力衡量进入标准化阶段，OpenAI年化收入逼近500亿美元则宣告AI商业化完成第一轮验证。后量子密码学被AI意外突破，安全合规从边缘议题升级为核心命题，波及金融、区块链、企业IT三大板块。中国市场呈现「出海+AI+消费升级」三轴共振格局，跨境化妆品合规、AI选品工具等方向连续7天高频出现。整体来看，本周最强信号是「合规即护城河」——无论AI安全、跨境贸易还是后量子加密，合规能力正在成为各赛道最确定性的商业壁垒。算力国产化替代压力与英伟达出口管制持续叠加，本土化AI基础设施窗口正在快速打开。</p>
+      </div>
+    </section>
+
+    <section id="signals">
+      <div class="section-title" style="margin-bottom:14px">📡 本周强信号（反复出现的主题）</div>
+      
+        <div class="signal-card">
+          <div class="signal-header">
+            <span class="signal-name">跨境化妆品合规AI助手</span>
+            <span class="signal-days">出现 7 天</span>
+          </div>
+          <div class="signal-bar"><div class="signal-fill" style="width:98%"></div></div>
+          <div class="signal-insight">该方向连续7天无间断出现在TOP推荐中，是本周出现频率最高的单一创业方向，显示出极强的市场刚需共识。中国化妆品出海规模持续扩大，各目标市场监管壁垒（成分备案、标签法规、安全评估）高度碎片化，人工合规成本高且错误率高，AI自动化合规存在明确的降本替代逻辑。这是一个需求确定、竞争尚未充分、技术门槛适中的黄金创业窗口。</div>
+          <div class="signal-industries">消费 / 零售 / 电商 · 政策/监管/社会 · 潮流/时尚/运动</div>
+        </div>
+        <div class="signal-card">
+          <div class="signal-header">
+            <span class="signal-name">企业AI技能培训与认证平台</span>
+            <span class="signal-days">出现 7 天</span>
+          </div>
+          <div class="signal-bar"><div class="signal-fill" style="width:98%"></div></div>
+          <div class="signal-insight">企业AI技能培训相关方向（训练营、认证平台、内训SaaS、职场加速器）连续7天出现，折射出AI普及浪潮下企业人才能力断层的系统性焦虑。随着AI工具渗透率提升，「会用AI」正从加分项变为基础门槛，企业采购意愿强烈且预算明确。该赛道难度低、起步快，是最适合小团队快速切入的高频刚需赛道。</div>
+          <div class="signal-industries">教育 / EdTech</div>
+        </div>
+        <div class="signal-card">
+          <div class="signal-header">
+            <span class="signal-name">后量子密码学合规与迁移工具</span>
+            <span class="signal-days">出现 7 天</span>
+          </div>
+          <div class="signal-bar"><div class="signal-fill" style="width:98%"></div></div>
+          <div class="signal-insight">后量子密码学从12月2日起连续7天出现在多行业方向中，且紧迫度持续升级，12月2日起被标注为「高紧迫」。Anthropic AI突破后量子加密的信号是本周最重要的安全事件，意味着现有加密体系面临的威胁时间线大幅提前。金融机构、区块链网络、政府系统需要在未来1-2年内完成迁移，这是一个规模大、周期长、客单价高的B端刚需市场，先发布局者将建立极深护城河。</div>
+          <div class="signal-industries">AI / 科技 · 加密货币 / Web3 / DeFi · 金融/金融科技 · 芯片/半导体</div>
+        </div>
+        <div class="signal-card">
+          <div class="signal-header">
+            <span class="signal-name">AI数据中心绿电撮合与能源管理平台</span>
+            <span class="signal-days">出现 6 天</span>
+          </div>
+          <div class="signal-bar"><div class="signal-fill" style="width:84%"></div></div>
+          <div class="signal-insight">随着AI算力需求爆炸式增长，数据中心电力消耗已成为制约AI基础设施扩张的核心瓶颈之一，绿电采购合规需求（ESG披露、碳中和承诺）同步叠加。该方向连续6天出现，且紧迫度均为「高」，说明这不是概念而是正在发生的真实采购需求。结合Nvidia与SpaceX算力太空化的信号，能源-算力一体化平台是2027年最重要的基础设施赛道之一。</div>
+          <div class="signal-industries">能源/清洁能源</div>
+        </div>
+        <div class="signal-card">
+          <div class="signal-header">
+            <span class="signal-name">工商业储能AI收益优化系统</span>
+            <span class="signal-days">出现 5 天</span>
+          </div>
+          <div class="signal-bar"><div class="signal-fill" style="width:70%"></div></div>
+          <div class="signal-insight">工商业储能AI优化平台连续5天出现，背后驱动力是电价峰谷差扩大与储能装机成本快速下降形成的套利窗口。AI能够实时优化充放电策略，将储能资产收益率提升30%-50%，这是一个用SaaS订阅模式服务实体资产的典型「AI使能增量价值」商业模型，可复制性强、客户黏性高。</div>
+          <div class="signal-industries">能源/清洁能源</div>
+        </div>
+        <div class="signal-card">
+          <div class="signal-header">
+            <span class="signal-name">机器人训练数据工厂与仿真平台</span>
+            <span class="signal-days">出现 7 天</span>
+          </div>
+          <div class="signal-bar"><div class="signal-fill" style="width:98%"></div></div>
+          <div class="signal-insight">具身智能仿真训练数据平台连续7天出现，反映出具身智能产业链正在从硬件竞争转向数据与软件竞争的关键拐点。真实场景数据采集成本极高，仿真数据工厂作为「具身智能的ImageNet」具有极强的战略价值，且先发优势显著——谁拥有最丰富的场景数据集，谁就掌握具身智能的话语权。</div>
+          <div class="signal-industries">机器人/具身智能</div>
+        </div>
+        <div class="signal-card">
+          <div class="signal-header">
+            <span class="signal-name">AI选品出海SaaS工具</span>
+            <span class="signal-days">出现 6 天</span>
+          </div>
+          <div class="signal-bar"><div class="signal-fill" style="width:84%"></div></div>
+          <div class="signal-insight">AI选品出海工具连续6天出现，折射出中国品牌出海浪潮（吉利、霸王茶姬等标杆案例）带动的全面工具化需求。出海选品的核心痛点是跨文化需求预测与动态库存决策，AI在数据整合与预测建模上具有明显优势。这个方向与合规方向形成「选品+合规」双轮驱动，共同构成出海服务赛道的核心基础设施。</div>
+          <div class="signal-industries">消费 / 零售 / 电商</div>
+        </div>
+    </section>
+
+    <section id="top5">
+      <div class="section-title" style="margin-bottom:14px">🏆 本周最值得关注的 TOP 5 创业机会</div>
+      
+        <div class="opp-card" style="border-left:4px solid #ec4899">
+          <div class="opp-header">
+            <div>
+              <div style="font-size:1.3rem;margin-bottom:4px">🥇</div>
+              <div class="opp-title">跨境化妆品合规AI助手</div>
+              <div style="font-size:0.75rem;color:#94a3b8;margin-top:2px">消费 / 零售 / 电商</div>
+            </div>
+            <div class="opp-tags"><span class="tag" style="background:#c6f6d5;color:#276749">🟢 难度 低</span><span class="tag" style="background:#fed7d7;color:#822727">🔴 紧迫 高</span></div>
+          </div>
+          <div style="background:#fffbeb;border-radius:7px;padding:8px 12px;margin-bottom:10px;font-size:0.82rem;color:#92400e;border-left:3px solid #f59e0b">
+            ⏰ 连续7天满勤出现，是本周唯一一个在所有日报中均被提及的创业方向，信号强度碾压级领先。紧迫度持续标注为「高」，难度仅「低至中」，是本周性价比最高的创业机会。
+          </div>
+          <p class="opp-desc">中国化妆品品牌出海面临欧盟、美国、东南亚、中东等市场高度碎片化的法规壁垒：成分安全评估（CPNP备案）、标签多语言合规、防腐剂与禁用成分自动筛查、动物实验替代证明等。传统依赖人工律师或合规顾问，成本高、周期长、错误率高。本产品以AI为核心，接入主流目标市场法规数据库，实现配方智能扫描、标签自动生成、合规报告一键输出、监管动态实时推送，帮助出海美妆品牌将合规周期从数月压缩至数天，单品合规成本降低70%以上。SaaS订阅+增值服务模式，客户群包括品牌商、OEM工厂、跨境电商卖家。</p>
+          <div class="opp-details">
+            <div class="detail-item"><div class="detail-label">商业模式</div><div class="detail-value">SaaS订阅（按SKU数量或市场数量分层定价）+ 人工审核增值服务 + 监管动态预警订阅</div></div>
+            <div class="detail-item"><div class="detail-label">AI 赋能</div><div class="detail-value">大模型解析各国法规文本并结构化建库，配方成分OCR识别与禁用物质比对，多语言标签自动生成，法规变更实时语义检索与影响评估</div></div>
+            <div class="detail-item action" style="grid-column:span 2"><div class="detail-label">🚀 第一步</div><div class="detail-value">选定欧盟CPNP备案场景作为MVP切入点，采集欧盟化妆品法规数据库（EC No 1223/2009）构建知识图谱，招募5-10家出海美妆品牌进行付费试用验证</div></div>
+          </div>
+        </div>
+        <div class="opp-card" style="border-left:4px solid #6366f1">
+          <div class="opp-header">
+            <div>
+              <div style="font-size:1.3rem;margin-bottom:4px">🥈</div>
+              <div class="opp-title">企业AI安全合规中间件</div>
+              <div style="font-size:0.75rem;color:#94a3b8;margin-top:2px">AI / 科技</div>
+            </div>
+            <div class="opp-tags"><span class="tag" style="background:#fed7d7;color:#822727">🔴 难度 高</span><span class="tag" style="background:#fed7d7;color:#822727">🔴 紧迫 高</span></div>
+          </div>
+          <div style="background:#fffbeb;border-radius:7px;padding:8px 12px;margin-bottom:10px;font-size:0.82rem;color:#92400e;border-left:3px solid #f59e0b">
+            ⏰ AI安全合规在12月6日以「高紧迫、高难度」登上当日TOP榜，叠加OpenAI与Anthropic披露AI发现密码学漏洞的重磅事件，安全治理从可选项变为必选项。本周政策/监管赛道每天均有AI合规方向出现，合规正在成为AI落地的前置条件。
+          </div>
+          <p class="opp-desc">企业大规模部署AI工具（内部ChatBot、AI Agent、AI API接入）带来数据泄露、模型滥用、幻觉输出、合规缺失等系统性风险，但现有安全体系完全不适配AI时代的新型威胁。本产品作为企业AI调用链路中的合规中间件，提供：AI输出内容实时审计与风险标注、敏感数据脱敏与访问控制、AI Agent行为日志全链路追溯、合规报告自动生成（满足国内《生成式AI服务管理暂行办法》及欧盟AI Act要求）、异常行为实时告警。面向金融、医疗、政务等强监管行业的企业客户，以API中间层形式无缝嵌入现有AI基础设施。</p>
+          <div class="opp-details">
+            <div class="detail-item"><div class="detail-label">商业模式</div><div class="detail-value">按AI调用量或企业规模订阅的SaaS + 安全审计服务 + 合规咨询增值包</div></div>
+            <div class="detail-item"><div class="detail-label">AI 赋能</div><div class="detail-value">语义安全检测模型（识别敏感信息泄露、有害输出）、AI行为意图分析、实时推理链路监控、合规文档自动映射与更新</div></div>
+            <div class="detail-item action" style="grid-column:span 2"><div class="detail-label">🚀 第一步</div><div class="detail-value">聚焦金融行业切入，基于《生成式AI服务管理暂行办法》构建合规检查清单，开发轻量级API代理层MVP，与2-3家股份制银行AI团队合作进行PoC验证</div></div>
+          </div>
+        </div>
+        <div class="opp-card" style="border-left:4px solid #3b82f6">
+          <div class="opp-header">
+            <div>
+              <div style="font-size:1.3rem;margin-bottom:4px">🥉</div>
+              <div class="opp-title">企业AI技能认证与内训SaaS平台</div>
+              <div style="font-size:0.75rem;color:#94a3b8;margin-top:2px">教育 / EdTech</div>
+            </div>
+            <div class="opp-tags"><span class="tag" style="background:#c6f6d5;color:#276749">🟢 难度 低</span><span class="tag" style="background:#fed7d7;color:#822727">🔴 紧迫 高</span></div>
+          </div>
+          <div style="background:#fffbeb;border-radius:7px;padding:8px 12px;margin-bottom:10px;font-size:0.82rem;color:#92400e;border-left:3px solid #f59e0b">
+            ⏰ 连续7天出现，涵盖训练营、认证平台、内训SaaS、职场加速器等多种形态，是教育赛道本周信号最强方向。AI工具渗透率提升使「AI技能」从竞争优势变为就业基础门槛，企业采购预算明确且决策周期短。
+          </div>
+          <p class="opp-desc">AI能力已成为职场核心竞争力，但企业内部AI技能水平参差不齐，缺乏系统性培训体系和标准化能力评估工具。本平台提供：基于岗位的AI技能图谱自动生成、个性化学习路径规划（Prompt工程、AI工作流搭建、垂直工具使用）、实战项目训练与AI辅助批改、企业内部AI能力认证体系（可对外展示）、管理层AI使用效果追踪仪表盘。与现有OA/HR系统打通，支持私有化部署。重点客群为1000人以上企业的HR与数字化部门，课程内容与主流AI工具（Cursor、Claude、Gemini等）深度绑定，保持高频更新。</p>
+          <div class="opp-details">
+            <div class="detail-item"><div class="detail-label">商业模式</div><div class="detail-value">按席位年度订阅（企业版）+ 个人认证付费 + 定制化培训项目交付</div></div>
+            <div class="detail-item"><div class="detail-label">AI 赋能</div><div class="detail-value">AI自适应学习路径规划、AI辅助作业批改与反馈、AI能力评测题目动态生成、学习效果预测与干预</div></div>
+            <div class="detail-item action" style="grid-column:span 2"><div class="detail-label">🚀 第一步</div><div class="detail-value">以「AI Prompt工程师」认证为爆款产品切入，制作10个高质量实战案例课，在HR圈和企业数字化群进行冷启动传播，目标30天内获取首批10家企业付费客户</div></div>
+          </div>
+        </div>
+        <div class="opp-card" style="border-left:4px solid #6366f1">
+          <div class="opp-header">
+            <div>
+              <div style="font-size:1.3rem;margin-bottom:4px">4️⃣</div>
+              <div class="opp-title">后量子密码合规迁移SaaS</div>
+              <div style="font-size:0.75rem;color:#94a3b8;margin-top:2px">AI / 科技</div>
+            </div>
+            <div class="opp-tags"><span class="tag" style="background:#fed7d7;color:#822727">🔴 难度 高</span><span class="tag" style="background:#fed7d7;color:#822727">🔴 紧迫 高</span></div>
+          </div>
+          <div style="background:#fffbeb;border-radius:7px;padding:8px 12px;margin-bottom:10px;font-size:0.82rem;color:#92400e;border-left:3px solid #f59e0b">
+            ⏰ 后量子密码学议题连续7天跨越AI科技、Web3、金融、芯片四个赛道持续出现，12月6日区块链后量子迁移工具被列为高紧迫。AI发现密码学底层漏洞的披露事件将这一议题的紧迫性提升至国家安全级别，客户决策周期将大幅压缩。
+          </div>
+          <p class="opp-desc">AI能力的快速演进使现有RSA、ECC等主流加密算法面临被破解风险，NIST已于2024年正式发布后量子密码标准（CRYSTALS-Kyber、CRYSTALS-Dilithium等），企业、金融机构、区块链网络面临强制迁移压力但缺乏专业工具。本产品提供：现有系统密码学资产自动扫描与风险评估、迁移路径规划与优先级排序、混合加密过渡期方案自动化部署、合规证明文档自动生成、迁移进度监控仪表盘。重点服务金融机构、政府承包商、区块链基础设施运营商，单客户合同金额大、黏性强，是典型的高客单价B端安全赛道。</p>
+          <div class="opp-details">
+            <div class="detail-item"><div class="detail-label">商业模式</div><div class="detail-value">按系统规模一次性评估费 + 迁移实施服务 + 持续合规监控年费订阅</div></div>
+            <div class="detail-item"><div class="detail-label">AI 赋能</div><div class="detail-value">AI驱动代码库密码学调用自动识别、迁移影响范围智能评估、合规文档自动生成、新旧算法兼容性冲突预测</div></div>
+            <div class="detail-item action" style="grid-column:span 2"><div class="detail-label">🚀 第一步</div><div class="detail-value">与1-2家网络安全咨询机构合作，以「后量子密码风险免费评估报告」为获客钩子，优先切入有监管压力的股份制银行或头部券商，完成首个付费PoC项目</div></div>
+          </div>
+        </div>
+        <div class="opp-card" style="border-left:4px solid #667eea">
+          <div class="opp-header">
+            <div>
+              <div style="font-size:1.3rem;margin-bottom:4px">5️⃣</div>
+              <div class="opp-title">AI数据中心绿电撮合与能源管理平台</div>
+              <div style="font-size:0.75rem;color:#94a3b8;margin-top:2px">能源/清洁能源</div>
+            </div>
+            <div class="opp-tags"><span class="tag" style="background:#fed7d7;color:#822727">🔴 难度 高</span><span class="tag" style="background:#fed7d7;color:#822727">🔴 紧迫 高</span></div>
+          </div>
+          <div style="background:#fffbeb;border-radius:7px;padding:8px 12px;margin-bottom:10px;font-size:0.82rem;color:#92400e;border-left:3px solid #f59e0b">
+            ⏰ 连续6天出现，紧迫度持续为「高」，是能源赛道本周最强信号。AI算力需求爆炸带动数据中心电力消耗激增，同时ESG披露要求与碳中和承诺推动绿电采购从可选变为必选，供需两端同时爆发是罕见的双向驱动机会。
+          </div>
+          <p class="opp-desc">AI基础设施扩张带来数据中心电力需求指数级增长，但绿电采购面临：绿电供给分散且波动性强、长协合同谈判门槛高、绑证（绿证/RECS）流程复杂、跨省调配存在政策壁垒等核心痛点。本平台聚合全国绿电资源（光伏、风电），提供数据中心绿电需求预测（基于算力负载曲线）、智能撮合（实时电价+绿证+碳价三维优化）、绿电使用自动绑证与报告生成、工商业储能协同调度（削峰填谷+备电）。同时提供ESG披露所需的全链路可信数据，满足企业RE100承诺验证需求。</p>
+          <div class="opp-details">
+            <div class="detail-item"><div class="detail-label">商业模式</div><div class="detail-value">绿电交易撮合佣金（按电量抽成）+ 能源管理SaaS年费 + ESG报告增值服务</div></div>
+            <div class="detail-item"><div class="detail-label">AI 赋能</div><div class="detail-value">算力负载-电力需求预测模型、实时电价与绿电溢价最优化调度、碳资产与绿证价值联合优化、ESG报告自动生成</div></div>
+            <div class="detail-item action" style="grid-column:span 2"><div class="detail-label">🚀 第一步</div><div class="detail-value">选定华东或华南一个省级市场，与2-3家中等规模IDC（500-1000机柜）及本地光伏电站建立首批撮合案例，完成绿电交易闭环并获取ESG报告模板认证</div></div>
+          </div>
+        </div>
+    </section>
+
+    <section id="ai-dive">
+      
+    <div class="card" style="border-left:4px solid #6366f1">
+      <div class="section-title">🔬 AI 赛道深度分析</div>
+      <div style="display:grid;gap:12px;margin-top:8px">
+        <div style="background:#f0f4ff;border-radius:8px;padding:14px">
+          <div style="font-size:0.8rem;font-weight:700;color:#4f46e5;margin-bottom:6px">🤖 AI / 科技</div>
+          <p style="font-size:0.875rem;color:#334155">本周AI/科技赛道呈现出「能力爆炸 → 安全紧张 → 合规刚需」的清晰演进链条。RSI评测体系的出现标志着AI能力衡量进入标准化阶段，这将加速企业AI选型决策并催生第三方评测服务市场。与此同时，AI发现密码学底层漏洞的披露事件是本周最重磅的结构性信号，意味着AI能力边界已触及传统安全体系的核心假设，安全合规中间件将从可选产品变为强制基础设施。国产算力适配层工具链在英伟达出口管制压力下持续高紧迫，「大模型本地化部署 + 国产芯片适配」正在从技术议题转变为政策驱动的刚需市场，具备先发技术积累的团队将在未来6-12个月内获得显著的市场先机。整体来看，AI/科技赛道已从「谁的模型最强」转向「谁能让AI安全、合规、高效地运行在企业场景中」，应用层基础设施的价值正在快速超越底层模型本身。</p>
+        </div>
+        <div style="background:#f0f9ff;border-radius:8px;padding:14px">
+          <div style="font-size:0.8rem;font-weight:700;color:#0369a1;margin-bottom:6px">💻 芯片 / 半导体</div>
+          <p style="font-size:0.875rem;color:#334155">芯片/半导体赛道本周最核心信号是「国产推理芯片适配中间层」连续高频出现且紧迫度持续为「高」，这反映了英伟达出口管制对中国AI生态的系统性冲击正在从预警期进入实质影响期。端侧推理编译优化、AI推理芯片云端适配层、存算一体IP授权三个方向共同指向同一个结论：异构计算适配能力正在成为中国AI产业链的关键「卡脖子」环节，能够屏蔽底层硬件差异并为上层应用提供统一调度接口的「芯片无关性中间件」将成为估值极高的基础设施资产。后量子安全芯片IP授权的出现则预示着芯片层面的安全升级需求即将从软件层向硬件层传导，具备安全芯片IP设计能力的团队应提前布局。</p>
+        </div>
+        <div style="background:#faf5ff;border-radius:8px;padding:14px">
+          <div style="font-size:0.8rem;font-weight:700;color:#7c3aed;margin-bottom:6px">🦾 机器人 / 具身智能</div>
+          <p style="font-size:0.875rem;color:#334155">机器人/具身智能赛道本周经历了重要的认知转型：从「Demo繁荣、现实骨感」的泡沫出清期（11月30日信号），向「真实场景落地验证」和「数据基础设施军备竞赛」两个方向分化。具身智能仿真训练数据平台连续7天出现，已成为本周机器人赛道最强共识信号，其核心逻辑是：训练数据的质量与规模决定了具身智能模型的泛化能力，而真实场景采集成本极高，仿真数据工厂是跨越「数据鸿沟」的关键杠杆。与此同时，工厂机器人任务编排AI中间件和餐饮场景人机协作调度系统的高频出现，表明具身智能的商业落地正在向工厂和餐饮两个标准化程度最高的垂直场景集中，这两个场景的共同特点是任务可重复性强、ROI可量化，是最适合具身智能MVP验证的突破口。</p>
+        </div>
+      </div>
+    </div>
+    </section>
+
+    <section id="industry">
+      <div class="card">
+        <div class="section-title">💡 各行业本周核心洞见</div>
+        <div style="margin-top:12px">
+          
+        <div style="padding:10px 14px;border-radius:8px;border-left:3px solid #6366f1;background:white;margin-bottom:8px">
+          <span style="font-size:0.85rem;font-weight:600;color:#1e293b">🤖 AI / 科技</span>
+          <span style="font-size:0.82rem;color:#475569;margin-left:10px">AI能力边界加速扩张（RSI评测、密码学突破）的同时，安全合规从事后补丁变为前置基础设施，「能力」与「可信」的双轨验证正在重塑AI产品的核心竞争维度。</span>
+        </div>
+        <div style="padding:10px 14px;border-radius:8px;border-left:3px solid #ec4899;background:white;margin-bottom:8px">
+          <span style="font-size:0.85rem;font-weight:600;color:#1e293b">💄 消费 / 零售 / 电商</span>
+          <span style="font-size:0.82rem;color:#475569;margin-left:10px">中国品牌出海浪潮驱动跨境合规工具需求爆发，「合规即通行证」成为出海消费品的核心壁垒，AI自动化合规服务是本周最确定性的消费赛道创业机会。</span>
+        </div>
+        <div style="padding:10px 14px;border-radius:8px;border-left:3px solid #3b82f6;background:white;margin-bottom:8px">
+          <span style="font-size:0.85rem;font-weight:600;color:#1e293b">📚 教育 / EdTech</span>
+          <span style="font-size:0.82rem;color:#475569;margin-left:10px">AI技能已从竞争加分项演变为职场基础门槛，企业批量采购AI培训与认证的决策周期极短，B端教育SaaS迎来2026年最好的起量窗口。</span>
+        </div>
+        <div style="padding:10px 14px;border-radius:8px;border-left:3px solid #f97316;background:white;margin-bottom:8px">
+          <span style="font-size:0.85rem;font-weight:600;color:#1e293b">🐾 宠物 / 宠物经济</span>
+          <span style="font-size:0.82rem;color:#475569;margin-left:10px">宠物健康管理订阅连续7天出现但紧迫度多为「中」，市场需求真实但竞争已趋饱和，差异化切入需聚焦「预防性健康管理」而非通用陪伴，或与出海宠物品牌结合。</span>
+        </div>
+        <div style="padding:10px 14px;border-radius:8px;border-left:3px solid #f7931a;background:white;margin-bottom:8px">
+          <span style="font-size:0.85rem;font-weight:600;color:#1e293b">🔐 加密货币 / Web3 / DeFi</span>
+          <span style="font-size:0.82rem;color:#475569;margin-left:10px">后量子密码学威胁使区块链基础设施的安全性面临系统性重构压力，区块链后量子迁移工具是Web3赛道本周最具确定性的B端创业方向，而非消费级应用。</span>
+        </div>
+        <div style="padding:10px 14px;border-radius:8px;border-left:3px solid #667eea;background:white;margin-bottom:8px">
+          <span style="font-size:0.85rem;font-weight:600;color:#1e293b">⚡ 芯片/半导体</span>
+          <span style="font-size:0.82rem;color:#475569;margin-left:10px">英伟达出口管制压力持续叠加，国产推理芯片适配中间层（屏蔽底层异构差异、统一上层调用接口）正在成为中国AI基础设施的关键「连接器」赛道。</span>
+        </div>
+        <div style="padding:10px 14px;border-radius:8px;border-left:3px solid #667eea;background:white;margin-bottom:8px">
+          <span style="font-size:0.85rem;font-weight:600;color:#1e293b">🦾 机器人/具身智能</span>
+          <span style="font-size:0.82rem;color:#475569;margin-left:10px">具身智能正从硬件军备竞赛转向数据与软件竞争，仿真训练数据工厂是本周信号最强的具身智能子赛道，掌握数据即掌握下一代机器人的训练话语权。</span>
+        </div>
+        <div style="padding:10px 14px;border-radius:8px;border-left:3px solid #667eea;background:white;margin-bottom:8px">
+          <span style="font-size:0.85rem;font-weight:600;color:#1e293b">💰 金融/金融科技</span>
+          <span style="font-size:0.82rem;color:#475569;margin-left:10px">后量子密码改造与AI合规自动化双重压力下，金融机构的IT安全预算正在快速向新型合规工具倾斜，这是FinTech创业者罕见的「监管驱动型」爆发窗口。</span>
+        </div>
+        <div style="padding:10px 14px;border-radius:8px;border-left:3px solid #667eea;background:white;margin-bottom:8px">
+          <span style="font-size:0.85rem;font-weight:600;color:#1e293b">🎬 媒体/娱乐/内容</span>
+          <span style="font-size:0.82rem;color:#475569;margin-left:10px">AI短剧制作与内容合规预审双向爆发，「AI生产内容 + AI审核合规」的一体化平台是短剧赛道最具壁垒的创业方向，纯内容生产工具将快速同质化。</span>
+        </div>
+        <div style="padding:10px 14px;border-radius:8px;border-left:3px solid #667eea;background:white;margin-bottom:8px">
+          <span style="font-size:0.85rem;font-weight:600;color:#1e293b">👟 潮流/时尚/运动</span>
+          <span style="font-size:0.82rem;color:#475569;margin-left:10px">虚拟试穿AI导购与跨境美妆合规标签是本周潮流赛道最强信号，前者提升转化、后者降低出海壁垒，两者均可快速实现产品化并切入现有电商平台生态。</span>
+        </div>
+        <div style="padding:10px 14px;border-radius:8px;border-left:3px solid #667eea;background:white;margin-bottom:8px">
+          <span style="font-size:0.85rem;font-weight:600;color:#1e293b">🌸 动漫/二次元/IP</span>
+          <span style="font-size:0.82rem;color:#475569;margin-left:10px">AI驱动IP虚拟伴侣与AI漫画快速量产工具连续高频出现，二次元赛道正在进入「AI原生内容工厂」阶段，情感连接型产品的用户黏性与付费意愿显著高于纯工具类。</span>
+        </div>
+        <div style="padding:10px 14px;border-radius:8px;border-left:3px solid #667eea;background:white;margin-bottom:8px">
+          <span style="font-size:0.85rem;font-weight:600;color:#1e293b">🚗 出行/交通</span>
+          <span style="font-size:0.82rem;color:#475569;margin-left:10px">智驾数据标注与仿真平台连续高频出现，自动驾驶从技术竞争转向数据军备竞赛，高质量标注数据的稀缺性将在未来12个月内显著放大。</span>
+        </div>
+        <div style="padding:10px 14px;border-radius:8px;border-left:3px solid #667eea;background:white;margin-bottom:8px">
+          <span style="font-size:0.85rem;font-weight:600;color:#1e293b">☀️ 能源/清洁能源</span>
+          <span style="font-size:0.82rem;color:#475569;margin-left:10px">AI算力爆炸带动数据中心绿电需求进入刚需阶段，绿电撮合平台与储能AI优化系统形成「采购端+使用端」双轮驱动，能源-算力交叉赛道是2027年最值得关注的基础设施投资主线。</span>
+        </div>
+        <div style="padding:10px 14px;border-radius:8px;border-left:3px solid #10b981;background:white;margin-bottom:8px">
+          <span style="font-size:0.85rem;font-weight:600;color:#1e293b">🏥 医疗健康</span>
+          <span style="font-size:0.82rem;color:#475569;margin-left:10px">AI慢病居家管理平台连续6天出现且紧迫度持续为「高」，老龄化+医疗资源分配不均构成强驱动力，但医疗数据合规与医疗器械注册是两道必须跨越的高门槛。</span>
+        </div>
+        <div style="padding:10px 14px;border-radius:8px;border-left:3px solid #667eea;background:white;margin-bottom:8px">
+          <span style="font-size:0.85rem;font-weight:600;color:#1e293b">🌾 农业/食品</span>
+          <span style="font-size:0.82rem;color:#475569;margin-left:10px">生鲜进口AI质检溯源与损耗预测是本周农食赛道最强信号，冷链损耗率居高不下（行业均值15%-25%）使AI损耗管控具有极强的ROI说服力。</span>
+        </div>
+        <div style="padding:10px 14px;border-radius:8px;border-left:3px solid #667eea;background:white;margin-bottom:8px">
+          <span style="font-size:0.85rem;font-weight:600;color:#1e293b">🏭 制造业/工业</span>
+          <span style="font-size:0.82rem;color:#475569;margin-left:10px">中小工厂AI质检即服务（QaaS）连续高频出现，「轻量化、即插即用、按结果付费」是制造业AI落地的核心产品设计原则，重资产部署模式在中小工厂市场中必死。</span>
+        </div>
+        <div style="padding:10px 14px;border-radius:8px;border-left:3px solid #667eea;background:white;margin-bottom:8px">
+          <span style="font-size:0.85rem;font-weight:600;color:#1e293b">🏢 房产/建筑</span>
+          <span style="font-size:0.82rem;color:#475569;margin-left:10px">存量商业空间AI改造与运营优化连续7天出现，折射出消费场景重构背景下大量闲置商业资产的激活需求，AI选址评估+招商匹配+运营优化三位一体平台最具护城河。</span>
+        </div>
+        <div style="padding:10px 14px;border-radius:8px;border-left:3px solid #667eea;background:white;margin-bottom:8px">
+          <span style="font-size:0.85rem;font-weight:600;color:#1e293b">⚖️ 政策/监管/社会</span>
+          <span style="font-size:0.82rem;color:#475569;margin-left:10px">AI合规从单一行业需求演变为跨行业基础设施需求，「AI合规一站式评估平台」正在成为企业AI落地的强制性前置步骤，监管驱动型市场具有极强的可预测性。</span>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="next">
+      <div class="card">
+        <div class="section-title">🔭 下周重点关注方向</div>
+        <div style="margin-top:12px">
+          
+        <div style="display:flex;gap:12px;padding:12px;background:white;border-radius:8px;margin-bottom:8px">
+          <div style="font-size:1.2rem;color:#94a3b8;font-weight:800;min-width:28px">1</div>
+          <div>
+            <div style="font-size:0.9rem;font-weight:700;color:#1e293b;margin-bottom:3px">AI安全治理产品化加速</div>
+            <div style="font-size:0.82rem;color:#64748b">OpenAI与Anthropic披露AI发现密码学漏洞事件将在下周持续发酵，预计监管部门、金融机构、大型企业将加速启动AI安全评估项目，AI安全合规中间件、后量子迁移工具、AI行为审计平台将迎来密集的客户咨询与PoC需求爆发，相关方向的创业机会窗口正在快速打开。</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:12px;padding:12px;background:white;border-radius:8px;margin-bottom:8px">
+          <div style="font-size:1.2rem;color:#94a3b8;font-weight:800;min-width:28px">2</div>
+          <div>
+            <div style="font-size:0.9rem;font-weight:700;color:#1e293b;margin-bottom:3px">RSI能力标准化引发的AI评测与选型服务市场</div>
+            <div style="font-size:0.82rem;color:#64748b">RSI（Reasoning & Skill Index）概念本周首次引爆，预计下周将有更多机构跟进发布相关评测标准与榜单，围绕RSI的第三方评测平台、企业AI选型顾问、模型能力对标报告等衍生服务将快速涌现，形成新的创业机会集群。</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:12px;padding:12px;background:white;border-radius:8px;margin-bottom:8px">
+          <div style="font-size:1.2rem;color:#94a3b8;font-weight:800;min-width:28px">3</div>
+          <div>
+            <div style="font-size:0.9rem;font-weight:700;color:#1e293b;margin-bottom:3px">具身智能仿真数据工厂的资本竞逐</div>
+            <div style="font-size:0.82rem;color:#64748b">具身智能仿真训练数据平台连续7天强信号叠加字节等巨头持续押注硬件端，预计下周将出现更多围绕具身智能数据基础设施的融资事件与战略合作公告，这将进一步验证该赛道的投资价值并吸引更多创业团队入场，先发团队应加速完成种子轮融资和核心客户绑定。</div>
+          </div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <div style="font-size:0.8rem;color:#94a3b8;margin-top:8px"><a href="weekly-2026-W48.html" style="color:#6366f1">2026-W48 周报</a> · <a href="weekly-2026-W47.html" style="color:#6366f1">2026-W47 周报</a> · <a href="weekly-2026-W46.html" style="color:#6366f1">2026-W46 周报</a> · <a href="weekly-2026-W45.html" style="color:#6366f1">2026-W45 周报</a> · <a href="weekly-2026-W44.html" style="color:#6366f1">2026-W44 周报</a> · <a href="weekly-2026-W43.html" style="color:#6366f1">2026-W43 周报</a> · <a href="weekly-2026-W42.html" style="color:#6366f1">2026-W42 周报</a> · <a href="weekly-2026-W41.html" style="color:#6366f1">2026-W41 周报</a> · <a href="weekly-2026-W40.html" style="color:#6366f1">2026-W40 周报</a> · <a href="weekly-2026-W39.html" style="color:#6366f1">2026-W39 周报</a></div>
+
+  </main>
+</div>
+
+<footer class="footer">
+  由 Claude AI 自动生成 · 2026-W48 · 周报 ·
+  <a href="https://github.com/yijiewu51/rd-thoughts" target="_blank">GitHub</a>
+</footer>
+</body>
+</html>
