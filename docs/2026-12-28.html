@@ -1,0 +1,2493 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>创业情报日报 — 2026-12-28</title>
+  <meta name="theme-color" content="#6366f1">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="情报雷达">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="manifest" href="manifest.json">
+  <style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB',
+               'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
+  background: #f0f4f8;
+  color: #1a202c;
+  line-height: 1.7;
+  font-size: 15px;
+}
+a { color: inherit; text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ── Header ── */
+.header {
+  background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #312e81 100%);
+  color: white;
+  padding: 20px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.4);
+}
+.header-left { display: flex; align-items: center; gap: 16px; }
+.header-logo { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.5px; }
+.header-logo span { color: #a5b4fc; }
+.header-date { font-size: 0.85rem; background: rgba(255,255,255,0.1); padding: 4px 12px;
+  border-radius: 20px; color: rgba(255,255,255,0.8); }
+.header-nav a {
+  color: rgba(255,255,255,0.75); font-size: 0.85rem;
+  padding: 5px 14px; border-radius: 20px;
+  border: 1px solid rgba(255,255,255,0.2);
+  margin-left: 8px; transition: all 0.2s;
+}
+.header-nav a:hover { background: rgba(255,255,255,0.12); text-decoration: none; }
+.header-nav a.active { background: rgba(165,180,252,0.2); border-color: #a5b4fc; color: white; }
+
+/* ── Layout ── */
+.layout {
+  display: flex;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 28px 20px;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+/* ── Sidebar ── */
+.sidebar {
+  width: 190px;
+  flex-shrink: 0;
+  position: sticky;
+  top: 80px;
+}
+.sidebar-box {
+  background: white;
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+}
+.sidebar-box h3 {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #94a3b8;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #f1f5f9;
+}
+.sidebar-box a {
+  display: flex; align-items: center; gap: 7px;
+  padding: 7px 10px; border-radius: 8px;
+  font-size: 0.82rem; color: #475569;
+  margin-bottom: 2px; transition: all 0.15s;
+}
+.sidebar-box a:hover { background: #f8fafc; color: #1e293b; text-decoration: none; }
+.sidebar-box a .dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* ── Main ── */
+.main { flex: 1; min-width: 0; }
+section { margin-bottom: 24px; }
+
+/* ── Card base ── */
+.card {
+  background: white; border-radius: 14px;
+  padding: 24px; box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+}
+
+/* ── Summary ── */
+.summary-card { border-left: 4px solid #6366f1; }
+.section-title {
+  font-size: 1rem; font-weight: 700; color: #1e293b;
+  margin-bottom: 14px; display: flex; align-items: center; gap: 8px;
+}
+.summary-text { font-size: 0.925rem; color: #334155; line-height: 1.8; }
+
+/* ── Top 3 ── */
+.picks-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.pick-card {
+  background: white; border-radius: 12px; padding: 18px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+  border-top: 3px solid #e2e8f0;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.pick-card:hover { transform: translateY(-2px); box-shadow: 0 4px 16px rgba(0,0,0,0.1); }
+.pick-card:nth-child(1) { border-top-color: #f6ad55; }
+.pick-card:nth-child(2) { border-top-color: #a0aec0; }
+.pick-card:nth-child(3) { border-top-color: #c05621; }
+.pick-medal { font-size: 1.8rem; line-height: 1; margin-bottom: 10px; }
+.pick-industry { font-size: 0.72rem; color: #94a3b8; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em; }
+.pick-title { font-size: 0.95rem; font-weight: 700; color: #1e293b; margin-bottom: 8px; }
+.pick-reason { font-size: 0.8rem; color: #64748b; line-height: 1.6; }
+
+/* ── News ── */
+.news-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.news-col-title {
+  font-size: 0.875rem; font-weight: 600; color: #374151;
+  margin-bottom: 12px; padding-bottom: 8px;
+  border-bottom: 2px solid #f1f5f9;
+  display: flex; align-items: center; gap: 6px;
+}
+.news-item {
+  display: flex; gap: 10px; align-items: flex-start;
+  padding: 9px 0; border-bottom: 1px solid #f8fafc;
+}
+.news-item:last-child { border-bottom: none; }
+.news-num { font-size: 0.72rem; color: #cbd5e1; font-weight: 700; min-width: 18px; padding-top: 2px; }
+.news-body { flex: 1; }
+.news-title-link { font-size: 0.85rem; color: #1e293b; display: block; margin-bottom: 2px; }
+.news-title-link:hover { color: #6366f1; text-decoration: none; }
+.news-meta { font-size: 0.72rem; color: #94a3b8; display: flex; gap: 8px; align-items: center; }
+.news-source-badge {
+  background: #f1f5f9; padding: 1px 7px; border-radius: 10px; color: #64748b;
+}
+.news-hot { color: #f87171; }
+.news-date { color: #94a3b8; font-size: 0.7rem; }
+
+/* ── Industry card ── */
+.industry-card {
+  background: white; border-radius: 14px; padding: 24px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+  border-left: 4px solid #e2e8f0;
+  margin-bottom: 20px;
+}
+.industry-header {
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 16px; flex-wrap: wrap;
+}
+.industry-emoji { font-size: 1.6rem; }
+.industry-name { font-size: 1.15rem; font-weight: 700; color: #0f172a; }
+.industry-meta-row {
+  background: #f8fafc; border-radius: 10px; padding: 14px 16px;
+  margin-bottom: 16px;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+}
+.meta-block .meta-label {
+  font-size: 0.7rem; color: #94a3b8; margin-bottom: 3px;
+  text-transform: uppercase; letter-spacing: 0.05em;
+}
+.meta-block .meta-value { font-size: 0.85rem; color: #334155; }
+
+.opps-title { font-size: 0.875rem; font-weight: 600; color: #475569; margin-bottom: 12px; }
+
+/* ── Opportunity card ── */
+.opp-card {
+  border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px;
+  margin-bottom: 12px; transition: border-color 0.2s;
+}
+.opp-card:hover { border-color: #c7d2fe; }
+.opp-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.opp-title { font-size: 0.95rem; font-weight: 700; color: #1e293b; }
+.opp-tags { display: flex; gap: 5px; flex-shrink: 0; }
+.tag {
+  font-size: 0.68rem; padding: 2px 8px; border-radius: 10px;
+  font-weight: 600; white-space: nowrap;
+}
+.opp-desc { font-size: 0.855rem; color: #475569; line-height: 1.75; margin-bottom: 12px; }
+.opp-details { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.detail-item { background: #f8fafc; border-radius: 7px; padding: 8px 10px; }
+.detail-item.action { grid-column: span 2; background: #eff6ff; border-left: 3px solid #3b82f6; }
+.detail-label { font-size: 0.68rem; color: #94a3b8; margin-bottom: 2px; text-transform: uppercase; letter-spacing: 0.05em; }
+.detail-value { font-size: 0.82rem; color: #334155; }
+.detail-item.action .detail-label { color: #3b82f6; }
+.detail-item.action .detail-value { color: #1d4ed8; font-weight: 500; }
+
+.watch-out {
+  background: #fff7ed; border-radius: 8px; padding: 10px 14px;
+  font-size: 0.82rem; color: #92400e; margin-top: 12px;
+  border-left: 3px solid #f59e0b;
+}
+
+/* ── Market badge ── */
+.market-badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 9px; border-radius: 20px; font-size: 0.72rem;
+  font-weight: 700; letter-spacing: 0.02em; margin-left: auto;
+}
+.market-badge.up { background: #dcfce7; color: #166534; }
+.market-badge.down { background: #fee2e2; color: #991b1b; }
+.market-badge.flat { background: #f1f5f9; color: #64748b; }
+.market-badge .badge-etf { opacity: 0.7; font-weight: 500; margin-right: 2px; }
+.sparkline-wrap { margin-left: 8px; opacity: 0.8; }
+
+/* ── Filter bar ── */
+.filter-bar {
+  background: white; border-radius: 14px; padding: 14px 18px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.07); margin-bottom: 20px;
+  display: flex; flex-wrap: wrap; gap: 7px; align-items: center;
+}
+.filter-label {
+  font-size: 0.72rem; color: #94a3b8; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.08em; margin-right: 4px;
+}
+.filter-btn {
+  padding: 4px 12px; border-radius: 20px; border: 1px solid #e2e8f0;
+  background: white; cursor: pointer; font-size: 0.78rem; color: #475569;
+  font-family: inherit; transition: all 0.15s; white-space: nowrap;
+}
+.filter-btn:hover { background: #f8fafc; border-color: #c7d2fe; color: #4338ca; }
+.filter-btn.active { background: #eef2ff; border-color: #6366f1; color: #4338ca; font-weight: 600; }
+.filter-btn.preset { background: #f0fdf4; border-color: #86efac; color: #166534; }
+.filter-btn.preset.active { background: #dcfce7; border-color: #4ade80; }
+.industry-card.hidden-industry { display: none; }
+
+/* ── Funding sidebar ── */
+.funding-item {
+  padding: 8px 0; border-bottom: 1px solid #f1f5f9;
+  font-size: 0.8rem;
+}
+.funding-item:last-child { border-bottom: none; }
+.funding-title { color: #1e293b; margin-bottom: 3px; line-height: 1.4; }
+.funding-title a { color: inherit; }
+.funding-title a:hover { color: #6366f1; text-decoration: none; }
+.funding-meta { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.funding-amount { font-weight: 700; color: #059669; font-size: 0.75rem; }
+.funding-tag {
+  background: #f1f5f9; color: #64748b; padding: 1px 7px;
+  border-radius: 10px; font-size: 0.68rem;
+}
+.funding-source { color: #94a3b8; font-size: 0.68rem; }
+
+/* ── AI Chat ── */
+.chat-btn {
+  position: fixed; bottom: 28px; right: 28px; z-index: 1000;
+  width: 56px; height: 56px; border-radius: 50%;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  color: white; font-size: 1.4rem; border: none; cursor: pointer;
+  box-shadow: 0 4px 20px rgba(99,102,241,0.5);
+  display: flex; align-items: center; justify-content: center;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.chat-btn:hover { transform: scale(1.08); box-shadow: 0 6px 28px rgba(99,102,241,0.6); }
+
+.chat-panel {
+  position: fixed; right: 0; top: 0; bottom: 0; z-index: 1001;
+  width: 380px; max-width: 100vw;
+  background: #0f172a; display: flex; flex-direction: column;
+  box-shadow: -4px 0 32px rgba(0,0,0,0.4);
+  transform: translateX(100%); transition: transform 0.3s cubic-bezier(.4,0,.2,1);
+}
+.chat-panel.open { transform: translateX(0); }
+.chat-header {
+  padding: 16px 18px; background: #1e1b4b;
+  display: flex; align-items: center; justify-content: space-between;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  flex-shrink: 0;
+}
+.chat-header-title { color: white; font-weight: 700; font-size: 0.95rem; display: flex; align-items: center; gap: 8px; }
+.chat-header-sub { color: #a5b4fc; font-size: 0.72rem; margin-top: 1px; }
+.chat-close {
+  background: none; border: none; color: rgba(255,255,255,0.5);
+  font-size: 1.3rem; cursor: pointer; padding: 4px 8px; border-radius: 6px;
+}
+.chat-close:hover { background: rgba(255,255,255,0.1); color: white; }
+.chat-messages {
+  flex: 1; overflow-y: auto; padding: 16px;
+  display: flex; flex-direction: column; gap: 12px;
+  scrollbar-width: thin; scrollbar-color: #334155 transparent;
+}
+.chat-msg { display: flex; gap: 8px; align-items: flex-start; max-width: 100%; }
+.chat-msg.user { flex-direction: row-reverse; }
+.chat-avatar {
+  width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.8rem;
+}
+.chat-msg.user .chat-avatar { background: #6366f1; }
+.chat-msg.ai .chat-avatar { background: #1e293b; border: 1px solid #334155; }
+.chat-bubble {
+  padding: 10px 14px; border-radius: 14px; font-size: 0.83rem;
+  line-height: 1.65; max-width: calc(100% - 44px);
+}
+.chat-msg.user .chat-bubble {
+  background: #6366f1; color: white; border-bottom-right-radius: 4px;
+}
+.chat-msg.ai .chat-bubble {
+  background: #1e293b; color: #e2e8f0; border-bottom-left-radius: 4px;
+  white-space: pre-wrap;
+}
+.chat-msg.ai .chat-bubble.loading { color: #64748b; }
+.chat-suggestions {
+  padding: 0 16px 12px; display: flex; flex-wrap: wrap; gap: 6px; flex-shrink: 0;
+}
+.chat-sugg {
+  background: #1e293b; border: 1px solid #334155; color: #94a3b8;
+  padding: 5px 11px; border-radius: 20px; font-size: 0.73rem;
+  cursor: pointer; font-family: inherit; transition: all 0.15s;
+}
+.chat-sugg:hover { border-color: #6366f1; color: #a5b4fc; background: #1e1b4b; }
+.chat-input-row {
+  padding: 12px 14px; border-top: 1px solid rgba(255,255,255,0.06);
+  display: flex; gap: 8px; flex-shrink: 0;
+}
+.chat-input {
+  flex: 1; background: #1e293b; border: 1px solid #334155; border-radius: 22px;
+  padding: 9px 16px; color: white; font-size: 0.85rem; font-family: inherit;
+  outline: none; resize: none; max-height: 100px; line-height: 1.4;
+}
+.chat-input:focus { border-color: #6366f1; }
+.chat-input::placeholder { color: #475569; }
+.chat-send {
+  width: 38px; height: 38px; border-radius: 50%; background: #6366f1;
+  border: none; color: white; cursor: pointer; font-size: 1rem;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  transition: background 0.15s;
+}
+.chat-send:hover { background: #4f46e5; }
+.chat-send:disabled { background: #334155; cursor: not-allowed; }
+.chat-key-prompt {
+  padding: 20px; color: #94a3b8; font-size: 0.83rem; text-align: center;
+}
+.chat-key-input {
+  width: 100%; margin-top: 10px; background: #1e293b; border: 1px solid #334155;
+  border-radius: 8px; padding: 8px 12px; color: white; font-size: 0.83rem;
+  font-family: inherit; outline: none;
+}
+.chat-key-input:focus { border-color: #6366f1; }
+.chat-key-save {
+  margin-top: 8px; width: 100%; padding: 8px; background: #6366f1;
+  border: none; border-radius: 8px; color: white; cursor: pointer;
+  font-size: 0.83rem; font-family: inherit;
+}
+
+/* ── Footer ── */
+.footer {
+  text-align: center; padding: 32px 20px;
+  font-size: 0.8rem; color: #94a3b8;
+}
+.footer a { color: #6366f1; }
+
+/* ── Mobile ── */
+@media (max-width: 900px) {
+  .layout { flex-direction: column; padding: 16px; }
+  .sidebar { width: 100%; position: static; }
+  .sidebar-box { display: flex; flex-wrap: wrap; gap: 6px; }
+  .sidebar-box h3 { width: 100%; }
+  .sidebar-box a { margin-bottom: 0; }
+  .picks-grid { grid-template-columns: 1fr; }
+  .news-grid { grid-template-columns: 1fr; }
+  .opp-details { grid-template-columns: 1fr; }
+  .detail-item.action { grid-column: span 1; }
+  .industry-meta-row { grid-template-columns: 1fr; }
+}
+</style>
+  <script src="https://cdn.bootcdn.net/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"
+          onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js'"></script>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-left">
+    <div class="header-logo">🧠 创业情报<span>雷达</span></div>
+    <span class="header-date">2026-12-28 · 日报</span>
+  </div>
+  <nav class="header-nav">
+    <a href="index.html" class="active">最新</a>
+    <a href="archive.html">归档</a>
+  </nav>
+</header>
+
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sidebar-box">
+      <h3>行业导航</h3>
+      <a href="#AI-科技"><span class="dot" style="background:#6366f1"></span>🤖 AI / 科技</a>
+<a href="#宠物-宠物经济"><span class="dot" style="background:#f97316"></span>🐾 宠物 / 宠物经济</a>
+<a href="#教育-EdTech"><span class="dot" style="background:#3b82f6"></span>📚 教育 / EdTech</a>
+<a href="#消费-零售-电商"><span class="dot" style="background:#ec4899"></span>🛍️ 消费 / 零售 / 电商</a>
+<a href="#加密货币-Web3-DeFi"><span class="dot" style="background:#f7931a"></span>₿ 加密货币 / Web3 / DeFi</a>
+<a href="#芯片-半导体"><span class="dot" style="background:#667eea"></span>💻 芯片/半导体</a>
+<a href="#机器人-具身智能"><span class="dot" style="background:#667eea"></span>🦾 机器人/具身智能</a>
+<a href="#金融-金融科技"><span class="dot" style="background:#667eea"></span>💰 金融/金融科技</a>
+<a href="#媒体-娱乐-内容"><span class="dot" style="background:#667eea"></span>🎬 媒体/娱乐/内容</a>
+<a href="#潮流-时尚-运动"><span class="dot" style="background:#667eea"></span>👟 潮流/时尚/运动</a>
+<a href="#动漫-二次元-IP"><span class="dot" style="background:#667eea"></span>🎌 动漫/二次元/IP</a>
+<a href="#出行-交通"><span class="dot" style="background:#667eea"></span>🚗 出行/交通</a>
+<a href="#能源-清洁能源"><span class="dot" style="background:#667eea"></span>⚡ 能源/清洁能源</a>
+<a href="#医疗健康"><span class="dot" style="background:#10b981"></span>🏥 医疗健康</a>
+<a href="#农业-食品"><span class="dot" style="background:#667eea"></span>🌾 农业/食品</a>
+<a href="#制造业-工业"><span class="dot" style="background:#667eea"></span>🏭 制造业/工业</a>
+<a href="#房产-建筑"><span class="dot" style="background:#667eea"></span>🏠 房产/建筑</a>
+<a href="#政策-监管-社会"><span class="dot" style="background:#667eea"></span>📋 政策/监管/社会</a>
+    </div>
+    
+    <div class="sidebar-box" style="margin-top:16px">
+      <h3>💰 融资动态</h3>
+      
+        <div class="funding-item">
+          <div class="funding-title"><a href="https://techcrunch.com/2026/12/16/fintech-vc-ribbit-capital-eyes-1-5b-across-three-new-funds/" target="_blank" rel="noopener">Fintech VC Ribbit Capital着眼于3支新基金，价值1.5B美元</a></div>
+          <div class="funding-meta">
+            <span class="funding-amount">$1.5B</span>
+            <span class="funding-tag">AI / 科技</span>
+            <span class="funding-source">TechCrunch</span>
+          </div>
+        </div>
+        <div class="funding-item">
+          <div class="funding-title"><a href="https://techcrunch.com/2026/12/16/orange-collective-has-a-new-playbook-for-ai-native-venture-capital/" target="_blank" rel="noopener">Orange Collective 为人工智能原生风险投资制定了新的策略</a></div>
+          <div class="funding-meta">
+            <span class="funding-amount">$56 m</span>
+            <span class="funding-tag">AI / 科技</span>
+            <span class="funding-source">TechCrunch</span>
+          </div>
+        </div>
+        <div class="funding-item">
+          <div class="funding-title"><a href="https://techcrunch.com/2026/12/15/three-former-sequoia-investors-raise-335m-to-make-20-bets-on-indian-founders/" target="_blank" rel="noopener">三位前红杉投资者筹集 3.35 亿美元，对印度创始人进行 20 次押注</a></div>
+          <div class="funding-meta">
+            <span class="funding-amount">$335M</span>
+            <span class="funding-tag">AI / 科技</span>
+            <span class="funding-source">TechCrunch</span>
+          </div>
+        </div>
+        <div class="funding-item">
+          <div class="funding-title"><a href="https://techcrunch.com/2026/12/15/as-stripe-shows-no-signs-of-an-ipo-sequoia-raises-massive-new-stripe-only-fund/" target="_blank" rel="noopener">由于 Stripe 没有 IPO 的迹象，红杉资本筹集了巨额新的 Stripe 专用基金</a></div>
+          <div class="funding-meta">
+            <span class="funding-amount">$159 b</span>
+            <span class="funding-tag">AI / 科技</span>
+            <span class="funding-source">TechCrunch</span>
+          </div>
+        </div>
+        <div class="funding-item">
+          <div class="funding-title"><a href="https://techcrunch.com/2026/12/10/strictlyvcs-going-to-google-x-join-astro-teller-and-gideon-yu-february-4/" target="_blank" rel="noopener">StrictlyVC即将登陆Google X：2月4日与Astro Teller 和 Gideon Yu 一起</a></div>
+          <div class="funding-meta">
+            <span class="funding-amount">4 </span>
+            <span class="funding-tag">能源 / 清洁能源</span>
+            <span class="funding-source">TechCrunch</span>
+          </div>
+        </div>
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <!-- 趋势总结 -->
+    <section>
+      <div class="card summary-card">
+        <div class="section-title">📊 今日趋势总结</div>
+        <p class="summary-text">美国《2026年出口管制现代化法》全面封锁对华先进芯片，倒逼中国AI产业链自主化提速；筷子科技「AI视频模型人才市场」模式预示AI工具层正从单点产品向平台化演进；「智力兼并」话题引发社会共鸣，AI赋能教育与知识平权成为刚需；国内换电、AI眼镜等硬件赛道加速洗牌，软件与服务层的AI创业窗口反而更加清晰。</p>
+      </div>
+    </section>
+
+    <!-- Top 3 -->
+    <section>
+      <div class="section-title" style="margin-bottom:14px">🏆 今日最佳创业机会 TOP 3</div>
+      <div class="picks-grid">
+        
+        <div class="pick-card">
+          <div class="pick-medal">🥇</div>
+          <div class="pick-industry">AI / 科技</div>
+          <div class="pick-title">国产算力适配中间件</div>
+          <div class="pick-reason">美国《出口管制现代化法》强制触发，大量AI企业被动转型国产算力，政策红利窗口明确，B端企业付费意愿强，时间窗口仅12-18个月。</div>
+        </div>
+
+        <div class="pick-card">
+          <div class="pick-medal">🥈</div>
+          <div class="pick-industry">教育 / EdTech</div>
+          <div class="pick-title">职场AI技能速训营</div>
+          <div class="pick-reason">「智力兼并」焦虑已形成社会共识，付费意愿验证充分，启动成本极低，可在2周内完成MVP验证，现金流正转快。</div>
+        </div>
+
+        <div class="pick-card">
+          <div class="pick-medal">🥉</div>
+          <div class="pick-industry">消费 / 零售 / 电商</div>
+          <div class="pick-title">AI直播导购智能助手</div>
+          <div class="pick-reason">直播电商GMV持续放大，主播工具渗透率低，技术实现门槛适中，付费客户（MCN）集中且预算明确，市场时机成熟。</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 热点新闻 -->
+    <section>
+      <div class="card">
+        <div class="section-title">📰 今日热点新闻</div>
+        <div class="news-grid">
+          
+    <div>
+      <div class="news-col-title">🇨🇳 中国热点</div>
+      
+        <div class="news-item">
+          <span class="news-num">1</span>
+          <div class="news-body">
+            <a class="news-title-link" href="https://www.tmtpost.com/8249203.html" target="_blank" rel="noopener">奥动新能源：九年累计亏超35亿，自营换电站持续负毛利</a>
+            <div class="news-meta">
+              <span class="news-source-badge">钛媒体</span>
+              <span class="news-date">2026-12-28 03:29</span>
+              
+            </div>
+          </div>
+        </div>
+        <div class="news-item">
+          <span class="news-num">2</span>
+          <div class="news-body">
+            <a class="news-title-link" href="https://www.tmtpost.com/8254979.html" target="_blank" rel="noopener">何伟文：芯片铁幕和美国AI三大风险</a>
+            <div class="news-meta">
+              <span class="news-source-badge">钛媒体</span>
+              <span class="news-date">2026-12-28 03:14</span>
+              
+            </div>
+          </div>
+        </div>
+        <div class="news-item">
+          <span class="news-num">3</span>
+          <div class="news-body">
+            <a class="news-title-link" href="https://www.tmtpost.com/8254663.html" target="_blank" rel="noopener">影石失去了什么？增速不及大疆三分之一</a>
+            <div class="news-meta">
+              <span class="news-source-badge">钛媒体</span>
+              <span class="news-date">2026-12-28 02:52</span>
+              
+            </div>
+          </div>
+        </div>
+        <div class="news-item">
+          <span class="news-num">4</span>
+          <div class="news-body">
+            <a class="news-title-link" href="https://www.tmtpost.com/8254625.html" target="_blank" rel="noopener">从土地兼并到智力兼并，普通人靠什么翻身？</a>
+            <div class="news-meta">
+              <span class="news-source-badge">钛媒体</span>
+              <span class="news-date">2026-12-28 02:52</span>
+              
+            </div>
+          </div>
+        </div>
+        <div class="news-item">
+          <span class="news-num">5</span>
+          <div class="news-body">
+            <a class="news-title-link" href="https://www.tmtpost.com/8254672.html" target="_blank" rel="noopener">2027年，AI眼镜的牌桌上还能剩下几家？</a>
+            <div class="news-meta">
+              <span class="news-source-badge">钛媒体</span>
+              <span class="news-date">2026-12-28 02:51</span>
+              
+            </div>
+          </div>
+        </div>
+        <div class="news-item">
+          <span class="news-num">6</span>
+          <div class="news-body">
+            <a class="news-title-link" href="https://www.cyzone.cn/article/858485.html" target="_blank" rel="noopener">何享健拟转让3000万股美的集团股份</a>
+            <div class="news-meta">
+              <span class="news-source-badge">创业邦</span>
+              <span class="news-date">2026-12-25 03:27</span>
+              
+            </div>
+          </div>
+        </div>
+        <div class="news-item">
+          <span class="news-num">7</span>
+          <div class="news-body">
+            <a class="news-title-link" href="https://www.cyzone.cn/article/858484.html" target="_blank" rel="noopener">建元信托接手威马汽车旗下苏州零部件公司</a>
+            <div class="news-meta">
+              <span class="news-source-badge">创业邦</span>
+              <span class="news-date">2026-12-25 03:27</span>
+              
+            </div>
+          </div>
+        </div>
+        <div class="news-item">
+          <span class="news-num">8</span>
+          <div class="news-body">
+            <a class="news-title-link" href="https://www.cyzone.cn/article/858381.html" target="_blank" rel="noopener">百度、光环新网等入股芯展速</a>
+            <div class="news-meta">
+              <span class="news-source-badge">创业邦</span>
+              <span class="news-date">2026-12-24 07:55</span>
+              
+            </div>
+          </div>
+        </div>
+        <div class="news-item">
+          <span class="news-num">9</span>
+          <div class="news-body">
+            <a class="news-title-link" href="https://www.cyzone.cn/article/858380.html" target="_blank" rel="noopener">丝芭传媒起诉华人文化等五位股东</a>
+            <div class="news-meta">
+              <span class="news-source-badge">创业邦</span>
+              <span class="news-date">2026-12-24 02:42</span>
+              
+            </div>
+          </div>
+        </div>
+        <div class="news-item">
+          <span class="news-num">10</span>
+          <div class="news-body">
+            <a class="news-title-link" href="https://www.cyzone.cn/article/858232.html" target="_blank" rel="noopener">建元信托接手威马汽车旗下厦门销售公司</a>
+            <div class="news-meta">
+              <span class="news-source-badge">创业邦</span>
+              <span class="news-date">2026-12-23 03:54</span>
+              
+            </div>
+          </div>
+        </div>
+    </div>
+          
+    <div>
+      <div class="news-col-title">🌍 国际热点</div>
+      
+        <div class="news-item">
+          <span class="news-num">1</span>
+          <div class="news-body">
+            <a class="news-title-link" href="https://axxzywastaken.github.io/aurora-feed/" target="_blank" rel="noopener">Linux 上的 M4 Max：电池寿命延长至 2.8 倍</a>
+            <div class="news-meta">
+              <span class="news-source-badge">黑客新闻</span>
+              <span class="news-date">2026-12-28 00:56</span>
+              <span class="news-hot">↑203</span>
+            </div>
+          </div>
+        </div>
+        <div class="news-item">
+          <span class="news-num">2</span>
+          <div class="news-body">
+            <a class="news-title-link" href="https://joshstrange.com/2026/12/27/pulling-up-the-ladder-locking-down-the-future/" target="_blank" rel="noopener">拉起梯子，锁定未来</a>
+            <div class="news-meta">
+              <span class="news-source-badge">黑客新闻</span>
+              <span class="news-date">2026-12-27 15:02</span>
+              <span class="news-hot">↑1165</span>
+            </div>
+          </div>
+        </div>
+        <div class="news-item">
+          <span class="news-num">3</span>
+          <div class="news-body">
+            <a class="news-title-link" href="https://status.ansible.community" target="_blank" rel="noopener">Ansible Galaxy 宕机超过 24 小时，预计无法恢复</a>
+            <div class="news-meta">
+              <span class="news-source-badge">黑客新闻</span>
+              <span class="news-date">2026-12-28 00:46</span>
+              <span class="news-hot">↑81</span>
+            </div>
+          </div>
+        </div>
+        <div class="news-item">
+          <span class="news-num">4</span>
+          <div class="news-body">
+            <a class="news-title-link" href="http://chunkofcoal.com/posts/gpu-json/" target="_blank" rel="noopener">JSON Huang：一种在GPU上解析JSON的算法</a>
+            <div class="news-meta">
+              <span class="news-source-badge">黑客新闻</span>
+              <span class="news-date">2026-12-27 16:51</span>
+              <span class="news-hot">↑493</span>
+            </div>
+          </div>
+        </div>
+        <div class="news-item">
+          <span class="news-num">5</span>
+          <div class="news-body">
+            <a class="news-title-link" href="https://eprint.iacr.org/2026/3595" target="_blank" rel="noopener">针对 SHA-512 的新碰撞攻击</a>
+            <div class="news-meta">
+              <span class="news-source-badge">黑客新闻</span>
+              <span class="news-date">2026-12-27 11:10</span>
+              <span class="news-hot">↑565</span>
+            </div>
+          </div>
+        </div>
+        <div class="news-item">
+          <span class="news-num">6</span>
+          <div class="news-body">
+            <a class="news-title-link" href="https://twitter.com/addyosmani/status/2137276318526148657" target="_blank" rel="noopener">人类工程师确认在 Claude Desktop 中放置了木马</a>
+            <div class="news-meta">
+              <span class="news-source-badge">黑客新闻</span>
+              <span class="news-date">2026-12-28 02:32</span>
+              <span class="news-hot">↑175</span>
+            </div>
+          </div>
+        </div>
+        <div class="news-item">
+          <span class="news-num">7</span>
+          <div class="news-body">
+            <a class="news-title-link" href="http://blog.sigfpe.com/2026/12/everything-i-know-about-arithmetic.html" target="_blank" rel="noopener">我所知道的关于算术张量几何的一切</a>
+            <div class="news-meta">
+              <span class="news-source-badge">黑客新闻</span>
+              <span class="news-date">2026-12-25 02:05</span>
+              <span class="news-hot">↑140</span>
+            </div>
+          </div>
+        </div>
+        <div class="news-item">
+          <span class="news-num">8</span>
+          <div class="news-body">
+            <a class="news-title-link" href="https://tinyapps.org/" target="_blank" rel="noopener">Tinyapps.org：适用于Windows和Mac的<1.44MB软件目录</a>
+            <div class="news-meta">
+              <span class="news-source-badge">黑客新闻</span>
+              <span class="news-date">2026-12-27 13:45</span>
+              <span class="news-hot">↑347</span>
+            </div>
+          </div>
+        </div>
+        <div class="news-item">
+          <span class="news-num">9</span>
+          <div class="news-body">
+            <a class="news-title-link" href="https://events.ccc.de/congress/2026/infos/startpage.html" target="_blank" rel="noopener">模型_公民：第40届混沌通信大会</a>
+            <div class="news-meta">
+              <span class="news-source-badge">黑客新闻</span>
+              <span class="news-date">2026-12-27 15:05</span>
+              <span class="news-hot">↑233</span>
+            </div>
+          </div>
+        </div>
+        <div class="news-item">
+          <span class="news-num">10</span>
+          <div class="news-body">
+            <a class="news-title-link" href="https://epoch.ai/data-insights/nvidia-euv-capacity-share" target="_blank" rel="noopener">Nvidia 的 AI 芯片使用全球 EUV 产能的 6-9%，高于 2023 年的 1%</a>
+            <div class="news-meta">
+              <span class="news-source-badge">黑客新闻</span>
+              <span class="news-date">2026-12-27 13:29</span>
+              <span class="news-hot">↑370</span>
+            </div>
+          </div>
+        </div>
+    </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 行业分析 -->
+    <section>
+      <div class="section-title" style="margin-bottom:16px">💡 全行业创业机会分析</div>
+      
+    <div class="filter-bar" id="filter-bar">
+      <span class="filter-label">筛选</span>
+      <button class="filter-btn active" id="filter-all">全部</button>
+      <button class="filter-btn preset" id="filter-preset">🔥 重点赛道</button>
+      <button class="filter-btn" data-id="AI-科技" style="border-color:#6366f120">🤖 AI / 科技</button>
+      <button class="filter-btn" data-id="宠物-宠物经济" style="border-color:#f9731620">🐾 宠物 / 宠物经济</button>
+      <button class="filter-btn" data-id="教育-EdTech" style="border-color:#3b82f620">📚 教育 / EdTech</button>
+      <button class="filter-btn" data-id="消费-零售-电商" style="border-color:#ec489920">🛍️ 消费 / 零售 / 电商</button>
+      <button class="filter-btn" data-id="加密货币-Web3-DeFi" style="border-color:#f7931a20">₿ 加密货币 / Web3 / DeFi</button>
+      <button class="filter-btn" data-id="芯片-半导体" style="border-color:#667eea20">💻 芯片/半导体</button>
+      <button class="filter-btn" data-id="机器人-具身智能" style="border-color:#667eea20">🦾 机器人/具身智能</button>
+      <button class="filter-btn" data-id="金融-金融科技" style="border-color:#667eea20">💰 金融/金融科技</button>
+      <button class="filter-btn" data-id="媒体-娱乐-内容" style="border-color:#667eea20">🎬 媒体/娱乐/内容</button>
+      <button class="filter-btn" data-id="潮流-时尚-运动" style="border-color:#667eea20">👟 潮流/时尚/运动</button>
+      <button class="filter-btn" data-id="动漫-二次元-IP" style="border-color:#667eea20">🎌 动漫/二次元/IP</button>
+      <button class="filter-btn" data-id="出行-交通" style="border-color:#667eea20">🚗 出行/交通</button>
+      <button class="filter-btn" data-id="能源-清洁能源" style="border-color:#667eea20">⚡ 能源/清洁能源</button>
+      <button class="filter-btn" data-id="医疗健康" style="border-color:#10b98120">🏥 医疗健康</button>
+      <button class="filter-btn" data-id="农业-食品" style="border-color:#667eea20">🌾 农业/食品</button>
+      <button class="filter-btn" data-id="制造业-工业" style="border-color:#667eea20">🏭 制造业/工业</button>
+      <button class="filter-btn" data-id="房产-建筑" style="border-color:#667eea20">🏠 房产/建筑</button>
+      <button class="filter-btn" data-id="政策-监管-社会" style="border-color:#667eea20">📋 政策/监管/社会</button>
+    </div>
+    <script>
+    (function(){
+      var PRESET = ["AI-\u79d1\u6280", "\u5ba0\u7269-\u5ba0\u7269\u7ecf\u6d4e", "\u6559\u80b2-EdTech", "\u6d88\u8d39-\u96f6\u552e-\u7535\u5546", "\u52a0\u5bc6\u8d27\u5e01-Web3-DeFi"];
+      var KEY = 'rd_filter_v1';
+      var sel = null;
+      function save(v){ try{ localStorage.setItem(KEY, JSON.stringify(v)); }catch(e){} }
+      function apply(ids){
+        document.querySelectorAll('.industry-card').forEach(function(c){
+          c.classList.toggle('hidden-industry', !(!ids || ids.includes(c.id)));
+        });
+        document.querySelectorAll('.filter-btn[data-id]').forEach(function(b){
+          b.classList.toggle('active', !!(ids && ids.includes(b.dataset.id)));
+        });
+        document.getElementById('filter-all').classList.toggle('active', !ids);
+        document.getElementById('filter-preset').classList.toggle('active',
+          !!(ids && ids.length===PRESET.length && PRESET.every(function(p){return ids.includes(p);})));
+      }
+      function toggle(id){
+        var cur = sel ? sel.slice() : [];
+        var i = cur.indexOf(id);
+        if(i>=0) cur.splice(i,1); else cur.push(id);
+        sel = cur.length ? cur : null; apply(sel); save(sel);
+      }
+      document.getElementById('filter-all').onclick = function(){ sel=null; apply(null); save(null); };
+      document.getElementById('filter-preset').onclick = function(){ sel=PRESET.slice(); apply(sel); save(sel); };
+      document.querySelectorAll('.filter-btn[data-id]').forEach(function(b){
+        b.onclick = function(){ toggle(b.dataset.id); };
+      });
+      try{ var s=JSON.parse(localStorage.getItem(KEY)); if(s&&s.length){ sel=s; apply(sel); } }catch(e){}
+    })();
+    </script>
+      
+    <div class="industry-card" id="AI-科技" style="border-left-color:#6366f1">
+      <div class="industry-header">
+        <span class="industry-emoji">🤖</span>
+        <span class="industry-name">AI / 科技</span>
+        <canvas class="sparkline-wrap" id="spark-AI-科技" data-values='[2, 3, 2, 2, 2, 2, 2]' width="80" height="28"></canvas>
+        <span class="market-badge up"><span class="badge-etf">XLK</span>▲ +7.5%</span>
+      </div>
+      <div class="industry-meta-row">
+        <div class="meta-block">
+          <div class="meta-label">📌 新闻关联</div>
+          <div class="meta-value">芯片出口管制倒逼国产算力自主化，筷子科技AI视频模型平台化预示AI工具层新商机。</div>
+        </div>
+        <div class="meta-block">
+          <div class="meta-label">📈 核心趋势</div>
+          <div class="meta-value">AI工具从单一模型走向「模型调度平台」；芯片封锁下，国内AI应用层反而加速，轻量化本地部署需求爆发。</div>
+        </div>
+      </div>
+      <div class="opps-title">创业机会</div>
+      
+    <div class="opp-card">
+      <div class="opp-header">
+        <div class="opp-title">💡 国产算力适配中间件</div>
+        <div class="opp-tags"><span class="tag" style="background:#fed7d7;color:#822727">🔴 难度 高</span><span class="tag" style="background:#fed7d7;color:#822727">🔴 紧迫 高</span></div>
+      </div>
+      <p class="opp-desc">美国芯片禁令迫使企业迁移至华为昇腾、寒武纪等国产算力，但适配成本极高。提供一套屏蔽底层差异的AI推理中间件，让上层应用零改动切换国产芯片，降低企业迁移门槛，锁定大量被动转型的AI企业客户。</p>
+      <div class="opp-details">
+        <div class="detail-item">
+          <div class="detail-label">商业模式</div>
+          <div class="detail-value">按算力调用量收取平台服务费，叠加企业年度适配维护合同</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">AI 赋能</div>
+          <div class="detail-value">AI自动化生成适配层代码，快速支持新国产芯片型号</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">目标客户</div>
+          <div class="detail-value">依赖GPU推理的中大型AI应用企业、云服务商</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">市场规模</div>
+          <div class="detail-value">百亿级，随禁令深化持续扩大</div>
+        </div>
+        <div class="detail-item action" style="grid-column:span 2">
+          <div class="detail-label">🚀 第一步行动</div>
+          <div class="detail-value">招募2名有昇腾/CUDA双栈经验的工程师，针对1个主流AI框架完成首版适配Demo并公开压测报告</div>
+        </div>
+      </div>
+    </div>
+    <div class="opp-card">
+      <div class="opp-header">
+        <div class="opp-title">💡 AI视频模型调度平台</div>
+        <div class="opp-tags"><span class="tag" style="background:#fefcbf;color:#744210">🟡 难度 中</span><span class="tag" style="background:#fed7d7;color:#822727">🔴 紧迫 高</span></div>
+      </div>
+      <p class="opp-desc">参考筷子科技模式，构建「AI视频模型人才市场」——聚合Sora、可灵、即梦等多模型，根据任务类型、成本、风格自动路由最优模型。解决企业多模型管理混乱、成本不可控痛点，形成平台网络效应。</p>
+      <div class="opp-details">
+        <div class="detail-item">
+          <div class="detail-label">商业模式</div>
+          <div class="detail-value">按生成时长/调用次数抽佣，向模型方收取入驻分成</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">AI 赋能</div>
+          <div class="detail-value">AI智能路由引擎根据prompt特征自动匹配最优模型组合</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">目标客户</div>
+          <div class="detail-value">影视后期公司、短视频MCN、广告创意团队</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">市场规模</div>
+          <div class="detail-value">短视频+广告市场规模超3000亿，AI渗透率快速提升</div>
+        </div>
+        <div class="detail-item action" style="grid-column:span 2">
+          <div class="detail-label">🚀 第一步行动</div>
+          <div class="detail-value">接入3-5个主流国内视频模型API，上线最简MVP让用户同参数对比出图，冷启动收集100条真实反馈</div>
+        </div>
+      </div>
+    </div>
+    <div class="opp-card">
+      <div class="opp-header">
+        <div class="opp-title">💡 AI眼镜B端行业解决方案</div>
+        <div class="opp-tags"><span class="tag" style="background:#fefcbf;color:#744210">🟡 难度 中</span><span class="tag" style="background:#fefcbf;color:#744210">🟡 紧迫 中</span></div>
+      </div>
+      <p class="opp-desc">AI眼镜消费端竞争白热化但B端行业场景尚未饱和。聚焦工厂质检、医疗巡检、零售陈列审核等垂直场景，基于AI眼镜硬件做行业SaaS，将实时视觉AI能力与业务流程深度绑定，提升客户迁移成本。</p>
+      <div class="opp-details">
+        <div class="detail-item">
+          <div class="detail-label">商业模式</div>
+          <div class="detail-value">硬件微利+行业SaaS年费订阅，按坐席或设备数收费</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">AI 赋能</div>
+          <div class="detail-value">端侧视觉大模型实时识别异常，联动后台工单与ERP系统</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">目标客户</div>
+          <div class="detail-value">制造业、连锁零售、医院等有巡检需求的大中型企业</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">市场规模</div>
+          <div class="detail-value">工业AR市场2027年预计超500亿元</div>
+        </div>
+        <div class="detail-item action" style="grid-column:span 2">
+          <div class="detail-label">🚀 第一步行动</div>
+          <div class="detail-value">选定1个垂直行业（如工厂质检），与1家头部工厂签订POC协议，3个月内交付可用原型</div>
+        </div>
+      </div>
+    </div>
+      <div class="watch-out">⚠️ 国产芯片生态成熟度仍落后2-3年，技术债务风险高，需控制对单一硬件平台的深度绑定。</div>
+    </div>
+
+    <div class="industry-card" id="宠物-宠物经济" style="border-left-color:#f97316">
+      <div class="industry-header">
+        <span class="industry-emoji">🐾</span>
+        <span class="industry-name">宠物 / 宠物经济</span>
+        <canvas class="sparkline-wrap" id="spark-宠物-宠物经济" data-values='[1, 0, 0, 1, 0, 0, 0]' width="80" height="28"></canvas>
+        <span class="market-badge up"><span class="badge-etf">XLY*</span>▲ +3.5%</span>
+      </div>
+      <div class="industry-meta-row">
+        <div class="meta-block">
+          <div class="meta-label">📌 新闻关联</div>
+          <div class="meta-value">消费降级背景下宠物经济逆势增长，「智力兼并」趋势下年轻人情感寄托向宠物转移加速。</div>
+        </div>
+        <div class="meta-block">
+          <div class="meta-label">📈 核心趋势</div>
+          <div class="meta-value">宠物主从「养活」升级到「养好」，AI个性化健康管理与情绪陪伴成为新刚需，精细化服务溢价空间大。</div>
+        </div>
+      </div>
+      <div class="opps-title">创业机会</div>
+      
+    <div class="opp-card">
+      <div class="opp-header">
+        <div class="opp-title">💡 AI宠物健康管理助手</div>
+        <div class="opp-tags"><span class="tag" style="background:#fefcbf;color:#744210">🟡 难度 中</span><span class="tag" style="background:#fefcbf;color:#744210">🟡 紧迫 中</span></div>
+      </div>
+      <p class="opp-desc">整合宠物体检报告、饮食记录、行为视频，AI生成个性化健康方案，预警疾病风险，连接线下宠物医院。解决宠物主「不知道宠物是否健康」的核心焦虑，降低因病就医的信息不对称成本。</p>
+      <div class="opp-details">
+        <div class="detail-item">
+          <div class="detail-label">商业模式</div>
+          <div class="detail-value">订阅制月费，连接宠物医院收取导流佣金</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">AI 赋能</div>
+          <div class="detail-value">视觉AI分析宠物行为视频，检测异常姿态与情绪状态</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">目标客户</div>
+          <div class="detail-value">25-35岁城市宠物主，尤其是独居养宠群体</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">市场规模</div>
+          <div class="detail-value">中国宠物医疗市场超800亿元且持续增长</div>
+        </div>
+        <div class="detail-item action" style="grid-column:span 2">
+          <div class="detail-label">🚀 第一步行动</div>
+          <div class="detail-value">与3家连锁宠物医院合作，获取脱敏病历数据，训练首版疾病预警模型并内测</div>
+        </div>
+      </div>
+    </div>
+    <div class="opp-card">
+      <div class="opp-header">
+        <div class="opp-title">💡 宠物AI陪伴智能硬件</div>
+        <div class="opp-tags"><span class="tag" style="background:#fed7d7;color:#822727">🔴 难度 高</span><span class="tag" style="background:#c6f6d5;color:#276749">🟢 紧迫 低</span></div>
+      </div>
+      <p class="opp-desc">针对上班族宠物独处问题，开发具备AI对话与行为互动能力的智能陪伴设备，可远程监控、自动投喂、发声安抚。情感经济叠加硬件场景，形成高客单价+耗材订阅的复合收入。</p>
+      <div class="opp-details">
+        <div class="detail-item">
+          <div class="detail-label">商业模式</div>
+          <div class="detail-value">硬件销售+零食/耗材订阅+会员增值服务</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">AI 赋能</div>
+          <div class="detail-value">AI实时分析宠物情绪状态，触发个性化互动响应</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">目标客户</div>
+          <div class="detail-value">工作繁忙的城市单身宠物主，家庭养宠用户</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">市场规模</div>
+          <div class="detail-value">宠物智能硬件市场年增速超30%</div>
+        </div>
+        <div class="detail-item action" style="grid-column:span 2">
+          <div class="detail-label">🚀 第一步行动</div>
+          <div class="detail-value">用现有摄像头模块+树莓派搭建最简原型，在宠物社群招募100位内测用户验证核心场景</div>
+        </div>
+      </div>
+    </div>
+    <div class="opp-card">
+      <div class="opp-header">
+        <div class="opp-title">💡 宠物内容AI创作工具</div>
+        <div class="opp-tags"><span class="tag" style="background:#c6f6d5;color:#276749">🟢 难度 低</span><span class="tag" style="background:#fefcbf;color:#744210">🟡 紧迫 中</span></div>
+      </div>
+      <p class="opp-desc">帮助宠物博主一键生成短视频脚本、AI配音、字幕与封面，降低内容生产门槛。叠加宠物用品选品导购变现，构建「创作工具+内容电商」闭环，抓住宠物内容赛道流量红利。</p>
+      <div class="opp-details">
+        <div class="detail-item">
+          <div class="detail-label">商业模式</div>
+          <div class="detail-value">工具订阅费+内容电商佣金分成</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">AI 赋能</div>
+          <div class="detail-value">AI自动剪辑宠物精彩片段，生成平台适配的短视频</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">目标客户</div>
+          <div class="detail-value">宠物垂类中小博主、宠物门店自媒体运营者</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">市场规模</div>
+          <div class="detail-value">宠物内容市场与宠物电商协同，潜力超百亿</div>
+        </div>
+        <div class="detail-item action" style="grid-column:span 2">
+          <div class="detail-label">🚀 第一步行动</div>
+          <div class="detail-value">基于现有视频AI API搭建宠物视频一键剪辑MVP，在微信社群免费推广获取首批种子用户</div>
+        </div>
+      </div>
+    </div>
+      <div class="watch-out">⚠️ 宠物医疗AI涉及专业资质合规风险，需避免超出「健康建议」范畴，防止因误诊引发法律纠纷。</div>
+    </div>
+
+    <div class="industry-card" id="教育-EdTech" style="border-left-color:#3b82f6">
+      <div class="industry-header">
+        <span class="industry-emoji">📚</span>
+        <span class="industry-name">教育 / EdTech</span>
+        <canvas class="sparkline-wrap" id="spark-教育-EdTech" data-values='[2, 2, 2, 2, 2, 1, 1]' width="80" height="28"></canvas>
+        <span class="market-badge up"><span class="badge-etf">XLK*</span>▲ +7.5%</span>
+      </div>
+      <div class="industry-meta-row">
+        <div class="meta-block">
+          <div class="meta-label">📌 新闻关联</div>
+          <div class="meta-value">「从土地兼并到智力兼并」话题引发广泛共鸣，AI加剧知识鸿沟的社会焦虑催生强烈的技能升级需求。</div>
+        </div>
+        <div class="meta-block">
+          <div class="meta-label">📈 核心趋势</div>
+          <div class="meta-value">AI时代「会用AI」成为新型基础技能，职场AI技能培训与K12AI素养教育需求同步爆发。</div>
+        </div>
+      </div>
+      <div class="opps-title">创业机会</div>
+      
+    <div class="opp-card">
+      <div class="opp-header">
+        <div class="opp-title">💡 职场AI技能速训营</div>
+        <div class="opp-tags"><span class="tag" style="background:#c6f6d5;color:#276749">🟢 难度 低</span><span class="tag" style="background:#fed7d7;color:#822727">🔴 紧迫 高</span></div>
+      </div>
+      <p class="opp-desc">针对被AI替代焦虑的白领群体，提供垂直职能的AI工具实战课程（如AI营销、AI财务、AI设计），强调「下班后可立即上手」的实用性。结合就业结果导向定价，提升付费转化率。</p>
+      <div class="opp-details">
+        <div class="detail-item">
+          <div class="detail-label">商业模式</div>
+          <div class="detail-value">课程单次付费+结果导向分期收费，企业团购B端课包</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">AI 赋能</div>
+          <div class="detail-value">AI学习路径规划，根据职业背景个性化推荐课程模块</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">目标客户</div>
+          <div class="detail-value">25-40岁有被替代焦虑的职场中层，HR/市场/运营岗位为主</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">市场规模</div>
+          <div class="detail-value">职业技能培训市场超4000亿元</div>
+        </div>
+        <div class="detail-item action" style="grid-column:span 2">
+          <div class="detail-label">🚀 第一步行动</div>
+          <div class="detail-value">招募10位垂直行业KOL联合出品1门AI实战课，通过私域社群预售验证付费意愿</div>
+        </div>
+      </div>
+    </div>
+    <div class="opp-card">
+      <div class="opp-header">
+        <div class="opp-title">💡 K12 AI素养课程平台</div>
+        <div class="opp-tags"><span class="tag" style="background:#fefcbf;color:#744210">🟡 难度 中</span><span class="tag" style="background:#fefcbf;color:#744210">🟡 紧迫 中</span></div>
+      </div>
+      <p class="opp-desc">面向中小学生提供AI编程思维、提示词工程、AI伦理等素养课程。搭乘教育部AI课程政策红利，以学校采购为主渠道，配套AI实操练习平台，构建课程+工具+评测闭环。</p>
+      <div class="opp-details">
+        <div class="detail-item">
+          <div class="detail-label">商业模式</div>
+          <div class="detail-value">向学校/教育机构收取年度课程授权费，C端家长补充付费</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">AI 赋能</div>
+          <div class="detail-value">AI自适应练习系统，根据学生水平动态调整题目难度</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">目标客户</div>
+          <div class="detail-value">公私立中小学、K12教育机构、家长群体</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">市场规模</div>
+          <div class="detail-value">K12教育科技市场政策回暖，素质教育赛道超千亿</div>
+        </div>
+        <div class="detail-item action" style="grid-column:span 2">
+          <div class="detail-label">🚀 第一步行动</div>
+          <div class="detail-value">对接1个地方教育局，开展AI素养课试点，积累学校资质背书后快速复制</div>
+        </div>
+      </div>
+    </div>
+    <div class="opp-card">
+      <div class="opp-header">
+        <div class="opp-title">💡 AI个人学习助理SaaS</div>
+        <div class="opp-tags"><span class="tag" style="background:#c6f6d5;color:#276749">🟢 难度 低</span><span class="tag" style="background:#fefcbf;color:#744210">🟡 紧迫 中</span></div>
+      </div>
+      <p class="opp-desc">整合笔记、文献、课程内容，构建个人专属知识库，AI提供苏格拉底式问答、知识测验与遗忘曲线复习提醒。对标Notion AI但更聚焦学习场景，以「防智力兼并」为情感营销核心。</p>
+      <div class="opp-details">
+        <div class="detail-item">
+          <div class="detail-label">商业模式</div>
+          <div class="detail-value">免费基础版+高级功能订阅制月费</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">AI 赋能</div>
+          <div class="detail-value">RAG技术构建个人知识图谱，AI生成个性化考点与测验</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">目标客户</div>
+          <div class="detail-value">大学生、考研考证人群、终身学习型职场人</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">市场规模</div>
+          <div class="detail-value">学习工具SaaS国内潜在用户超5000万</div>
+        </div>
+        <div class="detail-item action" style="grid-column:span 2">
+          <div class="detail-label">🚀 第一步行动</div>
+          <div class="detail-value">基于开源RAG框架搭建最简MVP，在B站/小红书学习区发布内测邀请，目标2周内获取1000名种子用户</div>
+        </div>
+      </div>
+    </div>
+      <div class="watch-out">⚠️ K12在线教育监管政策未完全放开，需区分学科类与素质类边界，避免踩政策红线。</div>
+    </div>
+
+    <div class="industry-card" id="消费-零售-电商" style="border-left-color:#ec4899">
+      <div class="industry-header">
+        <span class="industry-emoji">🛍️</span>
+        <span class="industry-name">消费 / 零售 / 电商</span>
+        <canvas class="sparkline-wrap" id="spark-消费-零售-电商" data-values='[2, 2, 1, 2, 3, 2, 1]' width="80" height="28"></canvas>
+        <span class="market-badge up"><span class="badge-etf">XLY</span>▲ +3.5%</span>
+      </div>
+      <div class="industry-meta-row">
+        <div class="meta-block">
+          <div class="meta-label">📌 新闻关联</div>
+          <div class="meta-value">何享健转让美的股份、无忧传媒获国资入股，国资加速布局消费内容赛道，消费结构性调整持续深化。</div>
+        </div>
+        <div class="meta-block">
+          <div class="meta-label">📈 核心趋势</div>
+          <div class="meta-value">消费降级与品质升级并存，AI驱动的精准选品、内容电商与直播导购效率提升成为零售商核心竞争力。</div>
+        </div>
+      </div>
+      <div class="opps-title">创业机会</div>
+      
+    <div class="opp-card">
+      <div class="opp-header">
+        <div class="opp-title">💡 AI选品与供应链优化SaaS</div>
+        <div class="opp-tags"><span class="tag" style="background:#fefcbf;color:#744210">🟡 难度 中</span><span class="tag" style="background:#fefcbf;color:#744210">🟡 紧迫 中</span></div>
+      </div>
+      <p class="opp-desc">帮助中小电商和品牌实时抓取全网销售数据与趋势信号，AI预测爆款，优化备货策略，减少滞销损耗。消费降级下库存管理成本敏感性极高，精准选品即省钱，付费转化逻辑清晰。</p>
+      <div class="opp-details">
+        <div class="detail-item">
+          <div class="detail-label">商业模式</div>
+          <div class="detail-value">按店铺规模订阅月费，大客户定制数据看板服务</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">AI 赋能</div>
+          <div class="detail-value">多模态AI抓取社媒趋势信号，预测SKU销量与备货量</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">目标客户</div>
+          <div class="detail-value">天猫/拼多多中型品牌商、跨境电商卖家</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">市场规模</div>
+          <div class="detail-value">电商SaaS市场超500亿，选品工具渗透率仍低</div>
+        </div>
+        <div class="detail-item action" style="grid-column:span 2">
+          <div class="detail-label">🚀 第一步行动</div>
+          <div class="detail-value">接入主流电商平台数据API，聚焦1个垂类（如美妆），为5家商家提供免费选品报告换取数据合作</div>
+        </div>
+      </div>
+    </div>
+    <div class="opp-card">
+      <div class="opp-header">
+        <div class="opp-title">💡 AI直播导购智能助手</div>
+        <div class="opp-tags"><span class="tag" style="background:#fefcbf;color:#744210">🟡 难度 中</span><span class="tag" style="background:#fed7d7;color:#822727">🔴 紧迫 高</span></div>
+      </div>
+      <p class="opp-desc">为直播带货主播提供实时AI耳机助手，自动推送话术建议、库存提醒、竞品对比与用户问题回复。降低主播培训成本，提升中小主播带货转化率，以工具订阅锁定长尾直播生态。</p>
+      <div class="opp-details">
+        <div class="detail-item">
+          <div class="detail-label">商业模式</div>
+          <div class="detail-value">按主播数量/月订阅，MCN机构团队版批量采购</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">AI 赋能</div>
+          <div class="detail-value">实时语音识别+LLM生成最优话术，毫秒级响应</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">目标客户</div>
+          <div class="detail-value">中腰部直播带货主播、MCN机构运营团队</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">市场规模</div>
+          <div class="detail-value">直播电商GMV超4万亿，主播工具渗透空间巨大</div>
+        </div>
+        <div class="detail-item action" style="grid-column:span 2">
+          <div class="detail-label">🚀 第一步行动</div>
+          <div class="detail-value">开发Chrome插件接入抖音/淘宝直播后台，联系5家MCN机构免费试用，收集真实场景反馈</div>
+        </div>
+      </div>
+    </div>
+    <div class="opp-card">
+      <div class="opp-header">
+        <div class="opp-title">💡 消费降级精选内容电商</div>
+        <div class="opp-tags"><span class="tag" style="background:#c6f6d5;color:#276749">🟢 难度 低</span><span class="tag" style="background:#fefcbf;color:#744210">🟡 紧迫 中</span></div>
+      </div>
+      <p class="opp-desc">聚焦「性价比最优解」场景，AI分析全网价格、评测与用户口碑，每日精选10个高性价比单品推送，配合内容种草与私域转化。对标什么值得买但更AI化、更垂直化，锁定消费降级心智。</p>
+      <div class="opp-details">
+        <div class="detail-item">
+          <div class="detail-label">商业模式</div>
+          <div class="detail-value">商品导购佣金+品牌精准投放广告费</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">AI 赋能</div>
+          <div class="detail-value">AI实时比价+NLP情感分析用户评价，生成可信性价比评分</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">目标客户</div>
+          <div class="detail-value">25-40岁理性消费的城市中产，价格敏感型购物者</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">市场规模</div>
+          <div class="detail-value">内容电商导购市场年规模超千亿</div>
+        </div>
+        <div class="detail-item action" style="grid-column:span 2">
+          <div class="detail-label">🚀 第一步行动</div>
+          <div class="detail-value">搭建微信小程序每日推送10个精选单品，通过微信社群冷启动，目标首月积累1万关注用户</div>
+        </div>
+      </div>
+    </div>
+      <div class="watch-out">⚠️ 电商平台数据接口政策收紧，第三方工具合规风险上升，需与平台官方生态保持合作关系。</div>
+    </div>
+
+    <div class="industry-card" id="加密货币-Web3-DeFi" style="border-left-color:#f7931a">
+      <div class="industry-header">
+        <span class="industry-emoji">₿</span>
+        <span class="industry-name">加密货币 / Web3 / DeFi</span>
+        <canvas class="sparkline-wrap" id="spark-加密货币-Web3-DeFi" data-values='[1, 1, 2, 1, 1, 2, 1]' width="80" height="28"></canvas>
+        <span class="market-badge up"><span class="badge-etf">BITO</span>▲ +6.7%</span>
+      </div>
+      <div class="industry-meta-row">
+        <div class="meta-block">
+          <div class="meta-label">📌 新闻关联</div>
+          <div class="meta-value">美国芯片出口管制加剧中美科技脱钩，去中心化金融基础设施与链上资产的避险属性在地缘博弈中凸显。</div>
+        </div>
+        <div class="meta-block">
+          <div class="meta-label">📈 核心趋势</div>
+          <div class="meta-value">AI与Web3融合成新叙事主线，链上AI Agent经济与RWA（真实资产代币化）是2026年最强确定性方向。</div>
+        </div>
+      </div>
+      <div class="opps-title">创业机会</div>
+      
+    <div class="opp-card">
+      <div class="opp-header">
+        <div class="opp-title">💡 链上AI Agent交易协议</div>
+        <div class="opp-tags"><span class="tag" style="background:#fed7d7;color:#822727">🔴 难度 高</span><span class="tag" style="background:#fed7d7;color:#822727">🔴 紧迫 高</span></div>
+      </div>
+      <p class="opp-desc">构建允许AI Agent自主发起链上交易、签署合约的基础协议层。随着AI Agent经济兴起，Agent需要链上身份与支付能力，协议层可收取交易手续费，抢占AI经济基础设施先机。</p>
+      <div class="opp-details">
+        <div class="detail-item">
+          <div class="detail-label">商业模式</div>
+          <div class="detail-value">协议层交易手续费抽成+生态基金Token激励</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">AI 赋能</div>
+          <div class="detail-value">AI Agent内置链上钱包，自主执行DeFi策略与跨链结算</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">目标客户</div>
+          <div class="detail-value">AI应用开发者、DeFi协议团队、链上自动化投资者</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">市场规模</div>
+          <div class="detail-value">AI Agent经济2027年预计释放千亿美元链上交易量</div>
+        </div>
+        <div class="detail-item action" style="grid-column:span 2">
+          <div class="detail-label">🚀 第一步行动</div>
+          <div class="detail-value">基于EVM发布最简Agent钱包标准提案，联系3个头部AI Agent框架团队进行技术集成</div>
+        </div>
+      </div>
+    </div>
+    <div class="opp-card">
+      <div class="opp-header">
+        <div class="opp-title">💡 RWA合规发行SaaS平台</div>
+        <div class="opp-tags"><span class="tag" style="background:#fed7d7;color:#822727">🔴 难度 高</span><span class="tag" style="background:#fefcbf;color:#744210">🟡 紧迫 中</span></div>
+      </div>
+      <p class="opp-desc">帮助国内企业将应收账款、仓单、版权等真实资产代币化上链，提供合规框架、智能合约模板与投资人对接服务。香港RWA政策持续开放，合规通道已打通，工具层空白巨大。</p>
+      <div class="opp-details">
+        <div class="detail-item">
+          <div class="detail-label">商业模式</div>
+          <div class="detail-value">资产发行服务费+链上管理年费+交易撮合佣金</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">AI 赋能</div>
+          <div class="detail-value">AI自动审核资产合规文件，生成标准化代币发行方案</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">目标客户</div>
+          <div class="detail-value">中小企业财务团队、资产管理机构、香港持牌虚拟资产平台</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">市场规模</div>
+          <div class="detail-value">全球RWA市场预计2030年超10万亿美元</div>
+        </div>
+        <div class="detail-item action" style="grid-column:span 2">
+          <div class="detail-label">🚀 第一步行动</div>
+          <div class="detail-value">在香港注册合规实体，联合1家律所与1家持牌平台，完成首单应收账款RWA发行试点</div>
+        </div>
+      </div>
+    </div>
+    <div class="opp-card">
+      <div class="opp-header">
+        <div class="opp-title">💡 Web3用户AI增长工具</div>
+        <div class="opp-tags"><span class="tag" style="background:#fefcbf;color:#744210">🟡 难度 中</span><span class="tag" style="background:#fefcbf;color:#744210">🟡 紧迫 中</span></div>
+      </div>
+      <p class="opp-desc">针对Web3项目方的核心痛点——冷启动与社区运营，提供AI驱动的链上用户画像分析、空投精准定向与社区舆情监控工具。Web3项目营销预算高，但工具层严重落后Web2水平。</p>
+      <div class="opp-details">
+        <div class="detail-item">
+          <div class="detail-label">商业模式</div>
+          <div class="detail-value">按项目规模订阅月费，大型TGE项目定制服务包</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">AI 赋能</div>
+          <div class="detail-value">AI分析链上行为数据，识别真实用户与羊毛党，提升空投ROI</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">目标客户</div>
+          <div class="detail-value">Web3创业项目方、DAO运营团队、交易所上币运营部门</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">市场规模</div>
+          <div class="detail-value">Web3项目营销年支出超百亿美元</div>
+        </div>
+        <div class="detail-item action" style="grid-column:span 2">
+          <div class="detail-label">🚀 第一步行动</div>
+          <div class="detail-value">接入以太坊/Solana链上数据，搭建用户画像MVP，向5个活跃项目方免费提供分析报告换取付费意向</div>
+        </div>
+      </div>
+    </div>
+      <div class="watch-out">⚠️ 国内加密货币监管政策未放开，相关业务需完全在香港或境外合规运营，严禁面向大陆用户开展虚拟资产交易服务。</div>
+    </div>
+
+    <div class="industry-card" id="芯片-半导体" style="border-left-color:#667eea">
+      <div class="industry-header">
+        <span class="industry-emoji">💻</span>
+        <span class="industry-name">芯片/半导体</span>
+        <canvas class="sparkline-wrap" id="spark-芯片-半导体" data-values='[0, 1, 1, 2, 1, 1, 2]' width="80" height="28"></canvas>
+        
+      </div>
+      <div class="industry-meta-row">
+        <div class="meta-block">
+          <div class="meta-label">📌 新闻关联</div>
+          <div class="meta-value">美《2026年出口管制现代化法》331-0通过，全面阻断对华先进芯片，倒逼国产替代提速</div>
+        </div>
+        <div class="meta-block">
+          <div class="meta-label">📈 核心趋势</div>
+          <div class="meta-value">中美芯片脱钩已从预期变为现实，国内算力自主化窗口加速打开，EDA工具、先进封装、国产GPU软件生态成最紧迫缺口。</div>
+        </div>
+      </div>
+      <div class="opps-title">创业机会</div>
+      
+    <div class="opp-card">
+      <div class="opp-header">
+        <div class="opp-title">💡 国产GPU适配中间件平台</div>
+        <div class="opp-tags"><span class="tag" style="background:#fed7d7;color:#822727">🔴 难度 高</span><span class="tag" style="background:#fed7d7;color:#822727">🔴 紧迫 高</span></div>
+      </div>
+      <p class="opp-desc">美国断供后大量企业持有国产GPU但缺乏CUDA生态替代，做一层兼容层中间件，让现有AI训练代码无缝迁移至寒武纪/昇腾/海光，降低迁移成本90%以上。</p>
+      <div class="opp-details">
+        <div class="detail-item">
+          <div class="detail-label">商业模式</div>
+          <div class="detail-value">按算力消耗量收取适配服务费+SaaS订阅，向算力云厂商和大模型企业收费</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">AI 赋能</div>
+          <div class="detail-value">用AI自动分析CUDA代码依赖关系，生成迁移方案并自动修复兼容性报错</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">目标客户</div>
+          <div class="detail-value">持有国产GPU但迁移困难的AI企业、高校、研究院</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">市场规模</div>
+          <div class="detail-value">国内AI算力市场2026年超3000亿，迁移服务渗透空间巨大</div>
+        </div>
+        <div class="detail-item action" style="grid-column:span 2">
+          <div class="detail-label">🚀 第一步行动</div>
+          <div class="detail-value">招募3名有CUDA和昇腾双栈经验的工程师，针对PyTorch典型训练脚本做迁移可行性Demo并找5家企业免费试用</div>
+        </div>
+      </div>
+    </div>
+    <div class="opp-card">
+      <div class="opp-header">
+        <div class="opp-title">💡 芯片出口合规SaaS工具</div>
+        <div class="opp-tags"><span class="tag" style="background:#fefcbf;color:#744210">🟡 难度 中</span><span class="tag" style="background:#fed7d7;color:#822727">🔴 紧迫 高</span></div>
+      </div>
+      <p class="opp-desc">《出口管制现代化法》要求盟友150天对齐，芯片贸易合规窗口极短，中国半导体进出口企业急需自动化合规审查工具，覆盖物项分类、最终用户核查、申报文件生成全流程。</p>
+      <div class="opp-details">
+        <div class="detail-item">
+          <div class="detail-label">商业模式</div>
+          <div class="detail-value">按企业规模收年费，大型芯片贸易企业10-50万/年，代理商按单收费</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">AI 赋能</div>
+          <div class="detail-value">AI实时解析最新出口管制法规更新，自动比对产品参数判断管控等级并生成申报材料</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">目标客户</div>
+          <div class="detail-value">芯片进出口贸易商、IDM企业合规部门、跨国供应链企业</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">市场规模</div>
+          <div class="detail-value">国内半导体进出口企业数千家，合规SaaS几乎空白</div>
+        </div>
+        <div class="detail-item action" style="grid-column:span 2">
+          <div class="detail-label">🚀 第一步行动</div>
+          <div class="detail-value">与3家半导体贸易协会合作，梳理当前出口管制高频合规痛点，出MVP版条款解读+物项自动分类工具</div>
+        </div>
+      </div>
+    </div>
+      <div class="watch-out">⚠️ 国产替代政策红利吸引大量玩家涌入，同质化竞争激烈，需绑定头部客户形成壁垒</div>
+    </div>
+
+    <div class="industry-card" id="机器人-具身智能" style="border-left-color:#667eea">
+      <div class="industry-header">
+        <span class="industry-emoji">🦾</span>
+        <span class="industry-name">机器人/具身智能</span>
+        <canvas class="sparkline-wrap" id="spark-机器人-具身智能" data-values='[0, 2, 1, 1, 1, 2, 1]' width="80" height="28"></canvas>
+        
+      </div>
+      <div class="industry-meta-row">
+        <div class="meta-block">
+          <div class="meta-label">📌 新闻关联</div>
+          <div class="meta-value">AI眼镜赛道2026年进入残酷淘汰赛，具身智能赛道同步进入「从PPT到量产」的关键验证期</div>
+        </div>
+        <div class="meta-block">
+          <div class="meta-label">📈 核心趋势</div>
+          <div class="meta-value">具身智能硬件竞争白热化，软件侧数据飞轮与场景适配能力成真正护城河，垂直场景落地比通用机器人更快实现商业闭环。</div>
+        </div>
+      </div>
+      <div class="opps-title">创业机会</div>
+      
+    <div class="opp-card">
+      <div class="opp-header">
+        <div class="opp-title">💡 工厂机器人场景数据标注平台</div>
+        <div class="opp-tags"><span class="tag" style="background:#fefcbf;color:#744210">🟡 难度 中</span><span class="tag" style="background:#fed7d7;color:#822727">🔴 紧迫 高</span></div>
+      </div>
+      <p class="opp-desc">具身智能训练严重依赖高质量场景数据，工厂环境标注需专业知识，现有平台缺乏3D空间+操作序列的联合标注能力，做垂直于制造业机器人的专业数据标注与合成平台。</p>
+      <div class="opp-details">
+        <div class="detail-item">
+          <div class="detail-label">商业模式</div>
+          <div class="detail-value">向机器人厂商按数据量收费，同时出售合成数据集，建立数据资产复利</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">AI 赋能</div>
+          <div class="detail-value">用生成式AI合成多样化操作场景数据，减少真实采集成本80%，并自动做质量校验</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">目标客户</div>
+          <div class="detail-value">宇树、智元、傅利叶等具身智能创业公司及传统工业机器人厂商</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">市场规模</div>
+          <div class="detail-value">机器人训练数据市场2027年预计超百亿，当前几乎无垂直玩家</div>
+        </div>
+        <div class="detail-item action" style="grid-column:span 2">
+          <div class="detail-label">🚀 第一步行动</div>
+          <div class="detail-value">与1-2家具身智能创业公司签订数据服务合作协议，深入了解其数据标注需求后搭建MVP标注工具</div>
+        </div>
+      </div>
+    </div>
+    <div class="opp-card">
+      <div class="opp-header">
+        <div class="opp-title">💡 机器人远程运维SaaS平台</div>
+        <div class="opp-tags"><span class="tag" style="background:#fefcbf;color:#744210">🟡 难度 中</span><span class="tag" style="background:#fefcbf;color:#744210">🟡 紧迫 中</span></div>
+      </div>
+      <p class="opp-desc">工厂部署机器人后运维成本高、故障响应慢，远程实时监控+AI故障诊断+预测性维护平台空缺，可做跨品牌机器人统一管理中台，降低企业运维人力成本。</p>
+      <div class="opp-details">
+        <div class="detail-item">
+          <div class="detail-label">商业模式</div>
+          <div class="detail-value">按机器人台数收月费，故障诊断按次收费，增值服务收取备件供应链佣金</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">AI 赋能</div>
+          <div class="detail-value">AI实时分析传感器数据，提前预判故障并自动生成维修工单，减少非计划停机</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">目标客户</div>
+          <div class="detail-value">部署50台以上工业/协作机器人的制造业企业</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">市场规模</div>
+          <div class="detail-value">国内工业机器人存量超百万台，运维数字化渗透率不足10%</div>
+        </div>
+        <div class="detail-item action" style="grid-column:span 2">
+          <div class="detail-label">🚀 第一步行动</div>
+          <div class="detail-value">选定1个垂直行业（如汽车零部件），免费为3家工厂接入现有机器人数据，跑通故障预测模型</div>
+        </div>
+      </div>
+    </div>
+      <div class="watch-out">⚠️ 硬件厂商可能自建软件平台，需尽早绑定生态位或寻求战略入股保护</div>
+    </div>
+
+    <div class="industry-card" id="金融-金融科技" style="border-left-color:#667eea">
+      <div class="industry-header">
+        <span class="industry-emoji">💰</span>
+        <span class="industry-name">金融/金融科技</span>
+        <canvas class="sparkline-wrap" id="spark-金融-金融科技" data-values='[0, 1, 1, 0, 1, 1, 1]' width="80" height="28"></canvas>
+        
+      </div>
+      <div class="industry-meta-row">
+        <div class="meta-block">
+          <div class="meta-label">📌 新闻关联</div>
+          <div class="meta-value">美芯片出口管制冲击全球供应链，跨境支付与贸易融资合规风险骤升，金融机构急需智能风控升级</div>
+        </div>
+        <div class="meta-block">
+          <div class="meta-label">📈 核心趋势</div>
+          <div class="meta-value">地缘政治驱动贸易合规复杂度飙升，AI驱动的合规风控与智能投研成金融机构刚需。</div>
+        </div>
+      </div>
+      <div class="opps-title">创业机会</div>
+      
+    <div class="opp-card">
+      <div class="opp-header">
+        <div class="opp-title">💡 跨境贸易AI合规风控系统</div>
+        <div class="opp-tags"><span class="tag" style="background:#fefcbf;color:#744210">🟡 难度 中</span><span class="tag" style="background:#fed7d7;color:#822727">🔴 紧迫 高</span></div>
+      </div>
+      <p class="opp-desc">中美脱钩加剧跨境贸易合规复杂度，银行和贸易企业需实时识别制裁风险，AI自动完成交易对手筛查、货物管控判断及SAR报告生成。</p>
+      <div class="opp-details">
+        <div class="detail-item">
+          <div class="detail-label">商业模式</div>
+          <div class="detail-value">向中小银行和贸易企业收年费，按交易量阶梯定价</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">AI 赋能</div>
+          <div class="detail-value">NLP实时解析多语言制裁名单与法规更新，自动生成合规审查报告</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">目标客户</div>
+          <div class="detail-value">中小城商行、跨境贸易企业合规部门</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">市场规模</div>
+          <div class="detail-value">国内贸易合规软件市场估计超50亿且快速增长</div>
+        </div>
+        <div class="detail-item action" style="grid-column:span 2">
+          <div class="detail-label">🚀 第一步行动</div>
+          <div class="detail-value">与1家城商行合规部深度共创，聚焦出口管制场景做3个月POC验证</div>
+        </div>
+      </div>
+    </div>
+    <div class="opp-card">
+      <div class="opp-header">
+        <div class="opp-title">💡 中小企业AI财税智能助手</div>
+        <div class="opp-tags"><span class="tag" style="background:#c6f6d5;color:#276749">🟢 难度 低</span><span class="tag" style="background:#fefcbf;color:#744210">🟡 紧迫 中</span></div>
+      </div>
+      <p class="opp-desc">国内千万中小企业财税管理依赖人工，AI可做自动记账、发票核销、税务申报建议一体化产品，替代基础财务外包服务。</p>
+      <div class="opp-details">
+        <div class="detail-item">
+          <div class="detail-label">商业模式</div>
+          <div class="detail-value">SaaS订阅3000-8000元/年，增值税务筹划服务按次收费</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">AI 赋能</div>
+          <div class="detail-value">大模型理解非结构化票据，自动分类入账并生成税务优化建议</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">目标客户</div>
+          <div class="detail-value">10人以下无专职财务的中小企业主</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">市场规模</div>
+          <div class="detail-value">国内中小企业超5000万家，财税SaaS渗透率仍低</div>
+        </div>
+        <div class="detail-item action" style="grid-column:span 2">
+          <div class="detail-label">🚀 第一步行动</div>
+          <div class="detail-value">接入微信生态，做发票拍照自动记账小程序，1个月内获取1000名种子用户验证留存</div>
+        </div>
+      </div>
+    </div>
+      <div class="watch-out">⚠️ 金融监管持牌壁垒高，需与持牌机构合作而非直接提供金融服务</div>
+    </div>
+
+    <div class="industry-card" id="媒体-娱乐-内容" style="border-left-color:#667eea">
+      <div class="industry-header">
+        <span class="industry-emoji">🎬</span>
+        <span class="industry-name">媒体/娱乐/内容</span>
+        <canvas class="sparkline-wrap" id="spark-媒体-娱乐-内容" data-values='[0, 1, 1, 2, 1, 1, 1]' width="80" height="28"></canvas>
+        
+      </div>
+      <div class="industry-meta-row">
+        <div class="meta-block">
+          <div class="meta-label">📌 新闻关联</div>
+          <div class="meta-value">筷子科技开设「AI视频模型人才市场」，AI视频生成进入按需调度阶段，内容生产成本继续下探</div>
+        </div>
+        <div class="meta-block">
+          <div class="meta-label">📈 核心趋势</div>
+          <div class="meta-value">AI视频模型能力快速迭代，内容生产平民化加速，垂直场景的AI内容工作流集成平台比单一模型更有商业价值。</div>
+        </div>
+      </div>
+      <div class="opps-title">创业机会</div>
+      
+    <div class="opp-card">
+      <div class="opp-header">
+        <div class="opp-title">💡 品牌AI视频内容工厂</div>
+        <div class="opp-tags"><span class="tag" style="background:#c6f6d5;color:#276749">🟢 难度 低</span><span class="tag" style="background:#fed7d7;color:#822727">🔴 紧迫 高</span></div>
+      </div>
+      <p class="opp-desc">中小品牌缺乏视频内容团队，AI视频模型已可批量生产商品展示/广告素材，做「输入SKU输出视频素材」的一键服务平台。</p>
+      <div class="opp-details">
+        <div class="detail-item">
+          <div class="detail-label">商业模式</div>
+          <div class="detail-value">按视频条数收费，套餐制订阅，代理商分销</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">AI 赋能</div>
+          <div class="detail-value">多模型调度（参考筷子科技模式），自动选最优视频模型生成并做风格一致性控制</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">目标客户</div>
+          <div class="detail-value">电商中小商家、品牌方社媒运营团队</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">市场规模</div>
+          <div class="detail-value">国内电商视频内容需求千亿级，AI替代空间巨大</div>
+        </div>
+        <div class="detail-item action" style="grid-column:span 2">
+          <div class="detail-label">🚀 第一步行动</div>
+          <div class="detail-value">接入即梦/可灵API，做淘宝/抖音商品主图视频自动生成工具，找100家商家免费试用</div>
+        </div>
+      </div>
+    </div>
+    <div class="opp-card">
+      <div class="opp-header">
+        <div class="opp-title">💡 垂直行业AI播客/短视频生成</div>
+        <div class="opp-tags"><span class="tag" style="background:#c6f6d5;color:#276749">🟢 难度 低</span><span class="tag" style="background:#fefcbf;color:#744210">🟡 紧迫 中</span></div>
+      </div>
+      <p class="opp-desc">财经、法律、医疗等专业内容创作门槛高，AI可将专业文档/报告自动转化为可听可看内容，服务知识付费和企业品牌传播需求。</p>
+      <div class="opp-details">
+        <div class="detail-item">
+          <div class="detail-label">商业模式</div>
+          <div class="detail-value">B端企业年费订阅，C端知识博主按内容量收费</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">AI 赋能</div>
+          <div class="detail-value">大模型提炼专业文档要点，自动生成脚本+配音+字幕+封面的完整内容包</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">目标客户</div>
+          <div class="detail-value">律所、咨询公司、金融机构内容营销部门</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">市场规模</div>
+          <div class="detail-value">企业内容营销市场规模超千亿</div>
+        </div>
+        <div class="detail-item action" style="grid-column:span 2">
+          <div class="detail-label">🚀 第一步行动</div>
+          <div class="detail-value">选律所场景，做「法规解读自动转短视频」工具，联系10家律所免费试用收集反馈</div>
+        </div>
+      </div>
+    </div>
+      <div class="watch-out">⚠️ AI内容平台高度依赖底层模型能力，同质化竞争激烈，需尽快建立垂直场景数据壁垒</div>
+    </div>
+
+    <div class="industry-card" id="潮流-时尚-运动" style="border-left-color:#667eea">
+      <div class="industry-header">
+        <span class="industry-emoji">👟</span>
+        <span class="industry-name">潮流/时尚/运动</span>
+        
+        
+      </div>
+      <div class="industry-meta-row">
+        <div class="meta-block">
+          <div class="meta-label">📌 新闻关联</div>
+          <div class="meta-value">「智力兼并」时代个性化消费崛起，AI驱动的个性化时尚服务成破局点</div>
+        </div>
+        <div class="meta-block">
+          <div class="meta-label">📈 核心趋势</div>
+          <div class="meta-value">Z世代消费主权意识强，个性化定制与智能穿搭建议需求旺盛，AI可将专业造型服务平民化。</div>
+        </div>
+      </div>
+      <div class="opps-title">创业机会</div>
+      
+    <div class="opp-card">
+      <div class="opp-header">
+        <div class="opp-title">💡 AI个人造型师订阅服务</div>
+        <div class="opp-tags"><span class="tag" style="background:#c6f6d5;color:#276749">🟢 难度 低</span><span class="tag" style="background:#fefcbf;color:#744210">🟡 紧迫 中</span></div>
+      </div>
+      <p class="opp-desc">传统造型师服务价格高昂，AI基于用户身型/肤色/场景偏好提供个性化穿搭方案，并直接对接购买链路，降低决策成本。</p>
+      <div class="opp-details">
+        <div class="detail-item">
+          <div class="detail-label">商业模式</div>
+          <div class="detail-value">月度订阅99-199元，导购佣金为增量收入</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">AI 赋能</div>
+          <div class="detail-value">多模态模型分析用户照片，结合穿搭趋势数据库生成可购买的穿搭方案</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">目标客户</div>
+          <div class="detail-value">25-35岁有一定消费力但缺乏穿搭自信的都市白领</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">市场规模</div>
+          <div class="detail-value">国内个性化时尚服务市场潜力超500亿</div>
+        </div>
+        <div class="detail-item action" style="grid-column:span 2">
+          <div class="detail-label">🚀 第一步行动</div>
+          <div class="detail-value">搭建微信小程序，接入视觉大模型做穿搭分析，邀请1000名种子用户测试并验证付费意愿</div>
+        </div>
+      </div>
+    </div>
+    <div class="opp-card">
+      <div class="opp-header">
+        <div class="opp-title">💡 运动装备AI选配与训练平台</div>
+        <div class="opp-tags"><span class="tag" style="background:#fefcbf;color:#744210">🟡 难度 中</span><span class="tag" style="background:#c6f6d5;color:#276749">🟢 紧迫 低</span></div>
+      </div>
+      <p class="opp-desc">运动人群快速增长但专业装备选择困难，AI基于运动目标/水平/体态推荐精准装备并提供个性化训练计划，打通器材电商变现。</p>
+      <div class="opp-details">
+        <div class="detail-item">
+          <div class="detail-label">商业模式</div>
+          <div class="detail-value">免费使用训练计划，装备推荐收品牌佣金，高级训练计划订阅收费</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">AI 赋能</div>
+          <div class="detail-value">AI分析运动视频纠正动作，结合生理数据动态调整训练计划和装备推荐</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">目标客户</div>
+          <div class="detail-value">跑步、骑行、健身的25-40岁运动爱好者</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">市场规模</div>
+          <div class="detail-value">国内运动消费市场超3万亿，专业化服务渗透率低</div>
+        </div>
+        <div class="detail-item action" style="grid-column:span 2">
+          <div class="detail-label">🚀 第一步行动</div>
+          <div class="detail-value">聚焦跑步场景，做跑姿AI分析小程序，联系5个跑步社群做内测推广</div>
+        </div>
+      </div>
+    </div>
+      <div class="watch-out">⚠️ 时尚赛道品味门槛高，AI推荐准确率若不达预期将严重损伤用户信任</div>
+    </div>
+
+    <div class="industry-card" id="动漫-二次元-IP" style="border-left-color:#667eea">
+      <div class="industry-header">
+        <span class="industry-emoji">🎌</span>
+        <span class="industry-name">动漫/二次元/IP</span>
+        <canvas class="sparkline-wrap" id="spark-动漫-二次元-IP" data-values='[0, 2, 2, 1, 2, 2, 1]' width="80" height="28"></canvas>
+        
+      </div>
+      <div class="industry-meta-row">
+        <div class="meta-block">
+          <div class="meta-label">📌 新闻关联</div>
+          <div class="meta-value">丝芭传媒与股东诉讼反映内容IP商业化分配矛盾激化，AI生成内容正在重塑IP生产模式</div>
+        </div>
+        <div class="meta-block">
+          <div class="meta-label">📈 核心趋势</div>
+          <div class="meta-value">AI大幅降低二次元内容生产门槛，独立创作者崛起，IP孵化去中心化，但版权归属与分发模式亟待重构。</div>
+        </div>
+      </div>
+      <div class="opps-title">创业机会</div>
+      
+    <div class="opp-card">
+      <div class="opp-header">
+        <div class="opp-title">💡 AI辅助独立漫画IP孵化平台</div>
+        <div class="opp-tags"><span class="tag" style="background:#fefcbf;color:#744210">🟡 难度 中</span><span class="tag" style="background:#fefcbf;color:#744210">🟡 紧迫 中</span></div>
+      </div>
+      <p class="opp-desc">AI绘图工具让独立创作者可产出专业级漫画，平台提供创作工具+版权登记+IP商业化变现一体化服务，从创作端绑定优质IP。</p>
+      <div class="opp-details">
+        <div class="detail-item">
+          <div class="detail-label">商业模式</div>
+          <div class="detail-value">工具订阅+IP变现分成，衍生品销售抽佣15-20%</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">AI 赋能</div>
+          <div class="detail-value">AI辅助分镜设计、风格一致性控制和剧情优化，大幅提升独立作者产能</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">目标客户</div>
+          <div class="detail-value">有创作能力但缺乏变现通路的独立漫画创作者</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">市场规模</div>
+          <div class="detail-value">国内二次元市场规模超2000亿且持续增长</div>
+        </div>
+        <div class="detail-item action" style="grid-column:span 2">
+          <div class="detail-label">🚀 第一步行动</div>
+          <div class="detail-value">在B站/微博招募100名独立漫画创作者，提供免费AI创作工具换取IP独家运营合作</div>
+        </div>
+      </div>
+    </div>
+    <div class="opp-card">
+      <div class="opp-header">
+        <div class="opp-title">💡 二次元虚拟偶像AI直播系统</div>
+        <div class="opp-tags"><span class="tag" style="background:#fefcbf;color:#744210">🟡 难度 中</span><span class="tag" style="background:#fed7d7;color:#822727">🔴 紧迫 高</span></div>
+      </div>
+      <p class="opp-desc">AI实时驱动虚拟偶像做24小时直播，降低人工直播成本90%，支持多语言多场景，帮助中小MCN低成本运营虚拟IP资产。</p>
+      <div class="opp-details">
+        <div class="detail-item">
+          <div class="detail-label">商业模式</div>
+          <div class="detail-value">系统授权费+直播收益分成，定制IP开发项目制收费</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">AI 赋能</div>
+          <div class="detail-value">实时语音生成+口型驱动+情绪识别，让虚拟偶像与观众自然互动</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">目标客户</div>
+          <div class="detail-value">中小MCN机构、有IP但缺人力的内容公司</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">市场规模</div>
+          <div class="detail-value">虚拟主播市场规模持续扩大，技术门槛下降打开中小机构市场</div>
+        </div>
+        <div class="detail-item action" style="grid-column:span 2">
+          <div class="detail-label">🚀 第一步行动</div>
+          <div class="detail-value">搭建虚拟偶像直播MVP系统，找3家中小MCN免费试用1个月，验证互动率和打赏转化数据</div>
+        </div>
+      </div>
+    </div>
+      <div class="watch-out">⚠️ AI生成内容版权归属法律仍不明确，需提前设计版权保护机制规避纠纷</div>
+    </div>
+
+    <div class="industry-card" id="出行-交通" style="border-left-color:#667eea">
+      <div class="industry-header">
+        <span class="industry-emoji">🚗</span>
+        <span class="industry-name">出行/交通</span>
+        <canvas class="sparkline-wrap" id="spark-出行-交通" data-values='[0, 0, 1, 1, 1, 2, 1]' width="80" height="28"></canvas>
+        
+      </div>
+      <div class="industry-meta-row">
+        <div class="meta-block">
+          <div class="meta-label">📌 新闻关联</div>
+          <div class="meta-value">威马汽车资产持续被接管，建元信托接手多家子公司，新能源车企分化加剧，存量资产盘活成新议题</div>
+        </div>
+        <div class="meta-block">
+          <div class="meta-label">📈 核心趋势</div>
+          <div class="meta-value">造车新势力大洗牌后进入存量竞争，二手新能源车、充电基础设施运营和智能网联后装市场迎来机会窗口。</div>
+        </div>
+      </div>
+      <div class="opps-title">创业机会</div>
+      
+    <div class="opp-card">
+      <div class="opp-header">
+        <div class="opp-title">💡 新能源二手车AI评估交易平台</div>
+        <div class="opp-tags"><span class="tag" style="background:#fefcbf;color:#744210">🟡 难度 中</span><span class="tag" style="background:#fed7d7;color:#822727">🔴 紧迫 高</span></div>
+      </div>
+      <p class="opp-desc">威马等倒闭车企留下大量二手新能源车，消费者对电池健康状态缺乏评估手段，AI做电池SOH检测+残值评估+交易撮合，重建信任链。</p>
+      <div class="opp-details">
+        <div class="detail-item">
+          <div class="detail-label">商业模式</div>
+          <div class="detail-value">检测服务收费300-500元/次，交易撮合收2-3%佣金</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">AI 赋能</div>
+          <div class="detail-value">AI分析OBD数据+充放电曲线，精准评估电池健康度并生成可信评估报告</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">目标客户</div>
+          <div class="detail-value">有意购买二手新能源车的消费者及二手车经销商</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">市场规模</div>
+          <div class="detail-value">国内二手新能源车市场快速扩容，2026年交易量突破500万辆</div>
+        </div>
+        <div class="detail-item action" style="grid-column:span 2">
+          <div class="detail-label">🚀 第一步行动</div>
+          <div class="detail-value">与1-2家二手车平台合作，接入OBD设备做电池检测试点，积累100份真实评估数据训练模型</div>
+        </div>
+      </div>
+    </div>
+    <div class="opp-card">
+      <div class="opp-header">
+        <div class="opp-title">💡 充电桩智能运营管理SaaS</div>
+        <div class="opp-tags"><span class="tag" style="background:#c6f6d5;color:#276749">🟢 难度 低</span><span class="tag" style="background:#fefcbf;color:#744210">🟡 紧迫 中</span></div>
+      </div>
+      <p class="opp-desc">国内充电桩数量快速增长但运营效率低、故障率高，AI做充电桩实时监控、故障预警、动态电价优化，帮助运营商降本增收。</p>
+      <div class="opp-details">
+        <div class="detail-item">
+          <div class="detail-label">商业模式</div>
+          <div class="detail-value">按桩数收月费，电价优化收益分成，增值广告服务</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">AI 赋能</div>
+          <div class="detail-value">AI预测充电需求峰谷，动态调整电价策略，故障预测减少停机损失</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">目标客户</div>
+          <div class="detail-value">中小充电桩运营商（100-5000桩规模）</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">市场规模</div>
+          <div class="detail-value">国内充电桩存量超千万，运营SaaS渗透率极低</div>
+        </div>
+        <div class="detail-item action" style="grid-column:span 2">
+          <div class="detail-label">🚀 第一步行动</div>
+          <div class="detail-value">接触5家中小充电桩运营商，免费提供3个月故障监控工具，验证付费转化意愿</div>
+        </div>
+      </div>
+    </div>
+      <div class="watch-out">⚠️ 充电桩运营SaaS赛道特来电/云快充等巨头已布局，需差异化聚焦中小运营商长尾市场</div>
+    </div>
+
+    <div class="industry-card" id="能源-清洁能源" style="border-left-color:#667eea">
+      <div class="industry-header">
+        <span class="industry-emoji">⚡</span>
+        <span class="industry-name">能源/清洁能源</span>
+        <canvas class="sparkline-wrap" id="spark-能源-清洁能源" data-values='[0, 2, 2, 1, 2, 2, 1]' width="80" height="28"></canvas>
+        
+      </div>
+      <div class="industry-meta-row">
+        <div class="meta-block">
+          <div class="meta-label">📌 新闻关联</div>
+          <div class="meta-value">奥动新能源九年亏损超35亿、营收腰斩，换电重资产自营模式已证伪，轻资产赋能路线需重探</div>
+        </div>
+        <div class="meta-block">
+          <div class="meta-label">📈 核心趋势</div>
+          <div class="meta-value">换电赛道商业模式亟待重构，储能与虚拟电厂成新风口，AI调度是提升能源资产收益率的核心杠杆。</div>
+        </div>
+      </div>
+      <div class="opps-title">创业机会</div>
+      
+    <div class="opp-card">
+      <div class="opp-header">
+        <div class="opp-title">💡 换电站轻资产运营赋能平台</div>
+        <div class="opp-tags"><span class="tag" style="background:#fed7d7;color:#822727">🔴 难度 高</span><span class="tag" style="background:#fefcbf;color:#744210">🟡 紧迫 中</span></div>
+      </div>
+      <p class="opp-desc">奥动等自营换电持续亏损，轻资产加盟+AI调度模式可重构换电经济性，为加盟商提供选址评估、运营优化、设备监控一体化平台降低亏损风险。</p>
+      <div class="opp-details">
+        <div class="detail-item">
+          <div class="detail-label">商业模式</div>
+          <div class="detail-value">向加盟商收取平台服务费+按换电次数抽取佣金</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">AI 赋能</div>
+          <div class="detail-value">AI基于周边用车密度、电费峰谷预测换电站盈利能力，动态优化充放电策略</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">目标客户</div>
+          <div class="detail-value">有意进入换电运营的中小投资人及现有换电站运营商</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">市场规模</div>
+          <div class="detail-value">换电市场潜力巨大但商业模式待验证，轻资产平台是破局关键</div>
+        </div>
+        <div class="detail-item action" style="grid-column:span 2">
+          <div class="detail-label">🚀 第一步行动</div>
+          <div class="detail-value">调研10家亏损换电站运营痛点，建立选址收益预测模型并提供免费咨询服务建立信任</div>
+        </div>
+      </div>
+    </div>
+    <div class="opp-card">
+      <div class="opp-header">
+        <div class="opp-title">💡 工商业储能AI收益优化系统</div>
+        <div class="opp-tags"><span class="tag" style="background:#fefcbf;color:#744210">🟡 难度 中</span><span class="tag" style="background:#fed7d7;color:#822727">🔴 紧迫 高</span></div>
+      </div>
+      <p class="opp-desc">工商业储能装机量快速增长，但大多数运营方缺乏专业调度能力，AI实时优化充放电策略可将储能年化收益提升20-40%，快速验证ROI。</p>
+      <div class="opp-details">
+        <div class="detail-item">
+          <div class="detail-label">商业模式</div>
+          <div class="detail-value">按储能容量收年费，超额收益分成10-15%</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">AI 赋能</div>
+          <div class="detail-value">AI预测电价波动和用电负荷，自动执行最优充放电指令实现套利最大化</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">目标客户</div>
+          <div class="detail-value">部署工商业储能系统的制造业企业、园区、商业地产</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">市场规模</div>
+          <div class="detail-value">国内工商业储能市场2026年超500亿，调度优化服务几乎空白</div>
+        </div>
+        <div class="detail-item action" style="grid-column:span 2">
+          <div class="detail-label">🚀 第一步行动</div>
+          <div class="detail-value">选定1个工业园区，免费接入其储能系统做3个月收益优化实验，以数据说话获取首批付费客户</div>
+        </div>
+      </div>
+    </div>
+      <div class="watch-out">⚠️ 储能调度依赖电网政策和电价机制，各地差异大，需分区域精细化运营</div>
+    </div>
+
+    <div class="industry-card" id="医疗健康" style="border-left-color:#10b981">
+      <div class="industry-header">
+        <span class="industry-emoji">🏥</span>
+        <span class="industry-name">医疗健康</span>
+        <canvas class="sparkline-wrap" id="spark-医疗健康" data-values='[1, 1, 0, 1, 0, 1, 1]' width="80" height="28"></canvas>
+        <span class="market-badge up"><span class="badge-etf">XLV</span>▲ +1.5%</span>
+      </div>
+      <div class="industry-meta-row">
+        <div class="meta-block">
+          <div class="meta-label">📌 新闻关联</div>
+          <div class="meta-value">AI算力国产化背景下，医疗AI推理成本下降，本地化部署成医院采购新方向</div>
+        </div>
+        <div class="meta-block">
+          <div class="meta-label">📈 核心趋势</div>
+          <div class="meta-value">医疗AI从云端向院内本地化部署迁移，满足数据安全要求的同时降低使用门槛。</div>
+        </div>
+      </div>
+      <div class="opps-title">创业机会</div>
+      
+    <div class="opp-card">
+      <div class="opp-header">
+        <div class="opp-title">💡 院内国产算力医疗AI适配套件</div>
+        <div class="opp-tags"><span class="tag" style="background:#fed7d7;color:#822727">🔴 难度 高</span><span class="tag" style="background:#fed7d7;color:#822727">🔴 紧迫 高</span></div>
+      </div>
+      <p class="opp-desc">医院数据不出院要求+国产芯片采购政策双重驱动，做基于昇腾/海光的医疗影像AI本地部署套件，一键安装开箱即用。</p>
+      <div class="opp-details">
+        <div class="detail-item">
+          <div class="detail-label">商业模式</div>
+          <div class="detail-value">硬件+软件打包销售，年度维保收费</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">AI 赋能</div>
+          <div class="detail-value">模型量化压缩适配国产GPU，保持推理精度同时降低算力需求</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">目标客户</div>
+          <div class="detail-value">二三级医院影像科、病理科</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">市场规模</div>
+          <div class="detail-value">医疗AI市场超百亿，国产化替代窗口明确</div>
+        </div>
+        <div class="detail-item action" style="grid-column:span 2">
+          <div class="detail-label">🚀 第一步行动</div>
+          <div class="detail-value">与1家三甲医院影像科合作，在昇腾910B上完成肺结节检测模型适配并做临床验证</div>
+        </div>
+      </div>
+    </div>
+      <div class="watch-out">⚠️ 医疗器械软件注册周期长，需提前规划NMPA审批路径</div>
+    </div>
+
+    <div class="industry-card" id="农业-食品" style="border-left-color:#667eea">
+      <div class="industry-header">
+        <span class="industry-emoji">🌾</span>
+        <span class="industry-name">农业/食品</span>
+        <canvas class="sparkline-wrap" id="spark-农业-食品" data-values='[0, 0, 1, 0, 0, 0, 0]' width="80" height="28"></canvas>
+        
+      </div>
+      <div class="industry-meta-row">
+        <div class="meta-block">
+          <div class="meta-label">📌 新闻关联</div>
+          <div class="meta-value">「智力兼并」时代农村劳动力加速流失，AI成农业生产效率提升的关键基础设施</div>
+        </div>
+        <div class="meta-block">
+          <div class="meta-label">📈 核心趋势</div>
+          <div class="meta-value">农业劳动力持续减少，AI+无人化农机渗透提速，精准农业数据服务需求初现。</div>
+        </div>
+      </div>
+      <div class="opps-title">创业机会</div>
+      
+    <div class="opp-card">
+      <div class="opp-header">
+        <div class="opp-title">💡 农业AI病虫害智能诊断平台</div>
+        <div class="opp-tags"><span class="tag" style="background:#c6f6d5;color:#276749">🟢 难度 低</span><span class="tag" style="background:#fefcbf;color:#744210">🟡 紧迫 中</span></div>
+      </div>
+      <p class="opp-desc">农民识别病虫害依赖经验，误判导致农药滥用，手机拍照即可AI诊断并推荐精准用药方案，降低农药成本和环境污染。</p>
+      <div class="opp-details">
+        <div class="detail-item">
+          <div class="detail-label">商业模式</div>
+          <div class="detail-value">农资企业补贴C端免费使用，农资精准销售收佣金</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">AI 赋能</div>
+          <div class="detail-value">视觉大模型识别作物病症，结合气候数据给出发病预测和防治建议</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">目标客户</div>
+          <div class="detail-value">种植大户、家庭农场、农业合作社</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">市场规模</div>
+          <div class="detail-value">农药市场超千亿，精准用药替代空间巨大</div>
+        </div>
+        <div class="detail-item action" style="grid-column:span 2">
+          <div class="detail-label">🚀 第一步行动</div>
+          <div class="detail-value">收集10种主要作物、200种病虫害图像训练专项模型，在微信小程序上线并联系5家农资企业合作推广</div>
+        </div>
+      </div>
+    </div>
+      <div class="watch-out">⚠️ 农业客户获取成本高、付费意愿弱，需靠农资厂商渠道下沉而非直接2C</div>
+    </div>
+
+    <div class="industry-card" id="制造业-工业" style="border-left-color:#667eea">
+      <div class="industry-header">
+        <span class="industry-emoji">🏭</span>
+        <span class="industry-name">制造业/工业</span>
+        <canvas class="sparkline-wrap" id="spark-制造业-工业" data-values='[0, 1, 0, 1, 1, 1, 0]' width="80" height="28"></canvas>
+        
+      </div>
+      <div class="industry-meta-row">
+        <div class="meta-block">
+          <div class="meta-label">📌 新闻关联</div>
+          <div class="meta-value">美芯片出口管制促使中国制造业加速自主化，工业软件国产替代与智能制造升级同步提速</div>
+        </div>
+        <div class="meta-block">
+          <div class="meta-label">📈 核心趋势</div>
+          <div class="meta-value">制造业数字化从ERP向AI质检、AI排产、预测性维护全面渗透，中小工厂是最大未开垦市场。</div>
+        </div>
+      </div>
+      <div class="opps-title">创业机会</div>
+      
+    <div class="opp-card">
+      <div class="opp-header">
+        <div class="opp-title">💡 中小工厂AI质检视觉云平台</div>
+        <div class="opp-tags"><span class="tag" style="background:#fefcbf;color:#744210">🟡 难度 中</span><span class="tag" style="background:#fefcbf;color:#744210">🟡 紧迫 中</span></div>
+      </div>
+      <p class="opp-desc">传统人工质检效率低且依赖经验，AI视觉检测精度高但部署成本令中小厂望而却步，做SaaS化视觉质检平台让中小厂低成本接入。</p>
+      <div class="opp-details">
+        <div class="detail-item">
+          <div class="detail-label">商业模式</div>
+          <div class="detail-value">按检测产品SKU数量订阅，标准化摄像头硬件套件销售</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">AI 赋能</div>
+          <div class="detail-value">小样本学习让新产品缺陷模型5-10张样本即可训练上线，快速适配多品类</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">目标客户</div>
+          <div class="detail-value">电子、汽配、消费品等行业年营收1-10亿的中小制造企业</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">市场规模</div>
+          <div class="detail-value">工业视觉市场超200亿，中小企业渗透率不足5%</div>
+        </div>
+        <div class="detail-item action" style="grid-column:span 2">
+          <div class="detail-label">🚀 第一步行动</div>
+          <div class="detail-value">选1个标准化产品（如PCB板检测）做开箱即用标准套件，找工业园区招募10家试点企业</div>
+        </div>
+      </div>
+    </div>
+      <div class="watch-out">⚠️ 制造业场景碎片化严重，标准化产品难以覆盖所有需求，需严格聚焦1-2个垂直品类</div>
+    </div>
+
+    <div class="industry-card" id="房产-建筑" style="border-left-color:#667eea">
+      <div class="industry-header">
+        <span class="industry-emoji">🏠</span>
+        <span class="industry-name">房产/建筑</span>
+        <canvas class="sparkline-wrap" id="spark-房产-建筑" data-values='[0, 0, 1, 0, 0, 0, 0]' width="80" height="28"></canvas>
+        
+      </div>
+      <div class="industry-meta-row">
+        <div class="meta-block">
+          <div class="meta-label">📌 新闻关联</div>
+          <div class="meta-value">房地产市场持续调整，存量房运营和建筑智能化成为新增量方向</div>
+        </div>
+        <div class="meta-block">
+          <div class="meta-label">📈 核心趋势</div>
+          <div class="meta-value">新房市场萎缩，存量资产运营和旧改需求崛起，AI在建筑能耗优化和空间设计辅助领域开始规模化落地。</div>
+        </div>
+      </div>
+      <div class="opps-title">创业机会</div>
+      
+    <div class="opp-card">
+      <div class="opp-header">
+        <div class="opp-title">💡 存量商业地产AI运营优化平台</div>
+        <div class="opp-tags"><span class="tag" style="background:#fefcbf;color:#744210">🟡 难度 中</span><span class="tag" style="background:#c6f6d5;color:#276749">🟢 紧迫 低</span></div>
+      </div>
+      <p class="opp-desc">大量空置商业地产亟需提升运营效率，AI分析客流/租户/能耗数据，输出招商策略和能耗优化方案，帮助物业公司降本增收。</p>
+      <div class="opp-details">
+        <div class="detail-item">
+          <div class="detail-label">商业模式</div>
+          <div class="detail-value">按管理面积收年费，收益提升后按比例分成</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">AI 赋能</div>
+          <div class="detail-value">AI整合客流热力、租户画像、周边竞争数据，动态推荐最优租户组合和定价策略</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">目标客户</div>
+          <div class="detail-value">管理10万平米以上的商业地产运营公司和物业集团</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">市场规模</div>
+          <div class="detail-value">国内商业地产存量巨大，智能运营渗透率极低</div>
+        </div>
+        <div class="detail-item action" style="grid-column:span 2">
+          <div class="detail-label">🚀 第一步行动</div>
+          <div class="detail-value">与1家商业地产运营商合作，免费做3个月数据分析报告，以招商改善效果换取付费合同</div>
+        </div>
+      </div>
+    </div>
+      <div class="watch-out">⚠️ 商业地产客户决策链长、付费周期慢，需有充足现金流支撑前期免费服务阶段</div>
+    </div>
+
+    <div class="industry-card" id="政策-监管-社会" style="border-left-color:#667eea">
+      <div class="industry-header">
+        <span class="industry-emoji">📋</span>
+        <span class="industry-name">政策/监管/社会</span>
+        <canvas class="sparkline-wrap" id="spark-政策-监管-社会" data-values='[0, 1, 1, 1, 1, 1, 1]' width="80" height="28"></canvas>
+        
+      </div>
+      <div class="industry-meta-row">
+        <div class="meta-block">
+          <div class="meta-label">📌 新闻关联</div>
+          <div class="meta-value">美《出口管制现代化法》331-0通过，倒逼中国政策加速调整，合规科技与政务AI需求同步爆发</div>
+        </div>
+        <div class="meta-block">
+          <div class="meta-label">📈 核心趋势</div>
+          <div class="meta-value">地缘政治驱动监管复杂度持续上升，政府和企业对合规自动化工具需求急迫，政务AI国产化成政策红利窗口。</div>
+        </div>
+      </div>
+      <div class="opps-title">创业机会</div>
+      
+    <div class="opp-card">
+      <div class="opp-header">
+        <div class="opp-title">💡 政务AI知识库与文件处理平台</div>
+        <div class="opp-tags"><span class="tag" style="background:#fefcbf;color:#744210">🟡 难度 中</span><span class="tag" style="background:#fed7d7;color:#822727">🔴 紧迫 高</span></div>
+      </div>
+      <p class="opp-desc">基层政务工作大量时间消耗在文件起草、政策检索、会议纪要上，基于国产大模型做本地化部署政务AI助手，满足数据安全要求。</p>
+      <div class="opp-details">
+        <div class="detail-item">
+          <div class="detail-label">商业模式</div>
+          <div class="detail-value">政府采购项目制，按部门/席位年度订阅</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">AI 赋能</div>
+          <div class="detail-value">国产大模型本地部署，支持政策文件语义检索、公文自动起草和会议实时转录摘要</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">目标客户</div>
+          <div class="detail-value">县市级政府机关、国有企事业单位办公部门</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">市场规模</div>
+          <div class="detail-value">政务信息化市场规模超千亿，AI化改造刚刚开始</div>
+        </div>
+        <div class="detail-item action" style="grid-column:span 2">
+          <div class="detail-label">🚀 第一步行动</div>
+          <div class="detail-value">与1家县级政府合作试点，部署国产大模型政务文件处理工具，3个月内完成可复制的实施方案</div>
+        </div>
+      </div>
+    </div>
+      <div class="watch-out">⚠️ 政府采购周期长且关系驱动，需提前建立政务资源网络或与系统集成商合作进入</div>
+    </div>
+    </section>
+
+    
+        <div class="card" style="margin-top:24px">
+          <div class="section-title">📁 历史报告</div>
+          <ul style="list-style:none;columns:2;gap:16px">
+            <li><a href="weekly-2026-W51.html">2026-W51 周报</a></li>
+<li><a href="weekly-2026-W50.html">2026-W50 周报</a></li>
+<li><a href="weekly-2026-W49.html">2026-W49 周报</a></li>
+<li><a href="weekly-2026-W48.html">2026-W48 周报</a></li>
+<li><a href="weekly-2026-W47.html">2026-W47 周报</a></li>
+<li><a href="weekly-2026-W46.html">2026-W46 周报</a></li>
+<li><a href="weekly-2026-W45.html">2026-W45 周报</a></li>
+<li><a href="weekly-2026-W44.html">2026-W44 周报</a></li>
+<li><a href="weekly-2026-W43.html">2026-W43 周报</a></li>
+<li><a href="weekly-2026-W42.html">2026-W42 周报</a></li>
+<li><a href="weekly-2026-W41.html">2026-W41 周报</a></li>
+<li><a href="weekly-2026-W40.html">2026-W40 周报</a></li>
+<li><a href="weekly-2026-W39.html">2026-W39 周报</a></li>
+<li><a href="weekly-2026-W38.html">2026-W38 周报</a></li>
+<li><a href="weekly-2026-W37.html">2026-W37 周报</a></li>
+<li><a href="weekly-2026-W36.html">2026-W36 周报</a></li>
+<li><a href="weekly-2026-W35.html">2026-W35 周报</a></li>
+<li><a href="weekly-2026-W34.html">2026-W34 周报</a></li>
+<li><a href="weekly-2026-W33.html">2026-W33 周报</a></li>
+<li><a href="weekly-2026-W32.html">2026-W32 周报</a></li>
+          </ul>
+        </div>
+
+  </main>
+</div>
+
+<footer class="footer">
+  由 Claude AI 自动生成 · 2026-12-28 ·
+  数据来源：微博 / 百度 / 知乎 / 36氪 / 创业邦 / 爱范儿 / 黑客新闻 / TechCrunch / 加密电讯 / VentureBeat ·
+  <a href="https://github.com/yijiewu51/rd-thoughts" target="_blank">GitHub</a>
+</footer>
+
+<!-- AI Chat -->
+<button class="chat-btn" id="chat-toggle" title="问问 AI">💬</button>
+
+<div class="chat-panel" id="chat-panel">
+  <div class="chat-header">
+    <div>
+      <div class="chat-header-title">🧠 AI 创业顾问</div>
+      <div class="chat-header-sub">基于今日报告内容 · 2026-12-28</div>
+    </div>
+    <div style="display:flex;gap:6px;align-items:center">
+      <button id="chat-settings-btn" title="设置 API Key" style="background:none;border:none;color:rgba(255,255,255,0.4);cursor:pointer;font-size:1rem;padding:4px 6px;border-radius:6px;">⚙️</button>
+      <button class="chat-close" id="chat-close">✕</button>
+    </div>
+  </div>
+
+  <!-- Key setup screen -->
+  <div id="chat-setup" style="display:none;padding:24px 20px;color:#94a3b8;font-size:0.85rem;">
+    <div style="font-size:1.1rem;margin-bottom:8px;color:white;">🔑 设置 API Key</div>
+    <div style="margin-bottom:16px;line-height:1.6;">输入 DeepSeek API Key，只需一次，存在本地不上传。</div>
+    <input id="key-input" class="chat-key-input" type="password" placeholder="sk-xxxxxxxxxxxxxxxx" autocomplete="off">
+    <button id="key-save" class="chat-key-save">保存并开始对话</button>
+    <div style="margin-top:12px;font-size:0.75rem;color:#475569;">Key 仅保存在你的浏览器本地，不会发送给任何第三方。</div>
+  </div>
+
+  <div class="chat-messages" id="chat-messages">
+    <div class="chat-msg ai">
+      <div class="chat-avatar">🤖</div>
+      <div class="chat-bubble">你好！我已读取今日报告的全部内容，可以回答你关于各行业机会、创业策略、市场分析的问题。有什么想深入了解的？</div>
+    </div>
+  </div>
+  <div class="chat-suggestions" id="chat-suggestions">
+    <button class="chat-sugg">🔥 今天最值得做的机会是？</button>
+    <button class="chat-sugg">₿ Web3 机会详细分析</button>
+    <button class="chat-sugg">🐾 宠物行业怎么切入？</button>
+    <button class="chat-sugg">💰 50万预算选哪个赛道？</button>
+    <button class="chat-sugg">📈 和上周比有什么变化？</button>
+  </div>
+  <div class="chat-input-row">
+    <textarea class="chat-input" id="chat-input" placeholder="问任何关于创业机会的问题..." rows="1"></textarea>
+    <button class="chat-send" id="chat-send">➤</button>
+  </div>
+</div>
+
+<script>
+window.__REPORT__ = {"date": "2026-12-28", "summary": "美国《2026年出口管制现代化法》全面封锁对华先进芯片，倒逼中国AI产业链自主化提速；筷子科技「AI视频模型人才市场」模式预示AI工具层正从单点产品向平台化演进；「智力兼并」话题引发社会共鸣，AI赋能教育与知识平权成为刚需；国内换电、AI眼镜等硬件赛道加速洗牌，软件与服务层的AI创业窗口反而更加清晰。", "top3": [{"rank": 1, "industry": "AI / 科技", "title": "国产算力适配中间件", "reason": "美国《出口管制现代化法》强制触发，大量AI企业被动转型国产算力，政策红利窗口明确，B端企业付费意愿强，时间窗口仅12-18个月。"}, {"rank": 2, "industry": "教育 / EdTech", "title": "职场AI技能速训营", "reason": "「智力兼并」焦虑已形成社会共识，付费意愿验证充分，启动成本极低，可在2周内完成MVP验证，现金流正转快。"}, {"rank": 3, "industry": "消费 / 零售 / 电商", "title": "AI直播导购智能助手", "reason": "直播电商GMV持续放大，主播工具渗透率低，技术实现门槛适中，付费客户（MCN）集中且预算明确，市场时机成熟。"}], "industries": [{"name": "AI / 科技", "trend": "AI工具从单一模型走向「模型调度平台」；芯片封锁下，国内AI应用层反而加速，轻量化本地部署需求爆发。", "opportunities": [{"title": "国产算力适配中间件", "description": "美国芯片禁令迫使企业迁移至华为昇腾、寒武纪等国产算力，但适配成本极高。提供一套屏蔽底层差异的AI推理中间件，让上层应用零改动切换国产芯片，降低企业迁移门槛，锁定大量被动转型的AI企业客户。", "urgency": "高", "first_step": "招募2名有昇腾/CUDA双栈经验的工程师，针对1个主流AI框架完成首版适配Demo并公开压测报告"}, {"title": "AI视频模型调度平台", "description": "参考筷子科技模式，构建「AI视频模型人才市场」——聚合Sora、可灵、即梦等多模型，根据任务类型、成本、风格自动路由最优模型。解决企业多模型管理混乱、成本不可控痛点，形成平台网络效应。", "urgency": "高", "first_step": "接入3-5个主流国内视频模型API，上线最简MVP让用户同参数对比出图，冷启动收集100条真实反馈"}, {"title": "AI眼镜B端行业解决方案", "description": "AI眼镜消费端竞争白热化但B端行业场景尚未饱和。聚焦工厂质检、医疗巡检、零售陈列审核等垂直场景，基于AI眼镜硬件做行业SaaS，将实时视觉AI能力与业务流程深度绑定，提升客户迁移成本。", "urgency": "中", "first_step": "选定1个垂直行业（如工厂质检），与1家头部工厂签订POC协议，3个月内交付可用原型"}]}, {"name": "宠物 / 宠物经济", "trend": "宠物主从「养活」升级到「养好」，AI个性化健康管理与情绪陪伴成为新刚需，精细化服务溢价空间大。", "opportunities": [{"title": "AI宠物健康管理助手", "description": "整合宠物体检报告、饮食记录、行为视频，AI生成个性化健康方案，预警疾病风险，连接线下宠物医院。解决宠物主「不知道宠物是否健康」的核心焦虑，降低因病就医的信息不对称成本。", "urgency": "中", "first_step": "与3家连锁宠物医院合作，获取脱敏病历数据，训练首版疾病预警模型并内测"}, {"title": "宠物AI陪伴智能硬件", "description": "针对上班族宠物独处问题，开发具备AI对话与行为互动能力的智能陪伴设备，可远程监控、自动投喂、发声安抚。情感经济叠加硬件场景，形成高客单价+耗材订阅的复合收入。", "urgency": "低", "first_step": "用现有摄像头模块+树莓派搭建最简原型，在宠物社群招募100位内测用户验证核心场景"}, {"title": "宠物内容AI创作工具", "description": "帮助宠物博主一键生成短视频脚本、AI配音、字幕与封面，降低内容生产门槛。叠加宠物用品选品导购变现，构建「创作工具+内容电商」闭环，抓住宠物内容赛道流量红利。", "urgency": "中", "first_step": "基于现有视频AI API搭建宠物视频一键剪辑MVP，在微信社群免费推广获取首批种子用户"}]}, {"name": "教育 / EdTech", "trend": "AI时代「会用AI」成为新型基础技能，职场AI技能培训与K12AI素养教育需求同步爆发。", "opportunities": [{"title": "职场AI技能速训营", "description": "针对被AI替代焦虑的白领群体，提供垂直职能的AI工具实战课程（如AI营销、AI财务、AI设计），强调「下班后可立即上手」的实用性。结合就业结果导向定价，提升付费转化率。", "urgency": "高", "first_step": "招募10位垂直行业KOL联合出品1门AI实战课，通过私域社群预售验证付费意愿"}, {"title": "K12 AI素养课程平台", "description": "面向中小学生提供AI编程思维、提示词工程、AI伦理等素养课程。搭乘教育部AI课程政策红利，以学校采购为主渠道，配套AI实操练习平台，构建课程+工具+评测闭环。", "urgency": "中", "first_step": "对接1个地方教育局，开展AI素养课试点，积累学校资质背书后快速复制"}, {"title": "AI个人学习助理SaaS", "description": "整合笔记、文献、课程内容，构建个人专属知识库，AI提供苏格拉底式问答、知识测验与遗忘曲线复习提醒。对标Notion AI但更聚焦学习场景，以「防智力兼并」为情感营销核心。", "urgency": "中", "first_step": "基于开源RAG框架搭建最简MVP，在B站/小红书学习区发布内测邀请，目标2周内获取1000名种子用户"}]}, {"name": "消费 / 零售 / 电商", "trend": "消费降级与品质升级并存，AI驱动的精准选品、内容电商与直播导购效率提升成为零售商核心竞争力。", "opportunities": [{"title": "AI选品与供应链优化SaaS", "description": "帮助中小电商和品牌实时抓取全网销售数据与趋势信号，AI预测爆款，优化备货策略，减少滞销损耗。消费降级下库存管理成本敏感性极高，精准选品即省钱，付费转化逻辑清晰。", "urgency": "中", "first_step": "接入主流电商平台数据API，聚焦1个垂类（如美妆），为5家商家提供免费选品报告换取数据合作"}, {"title": "AI直播导购智能助手", "description": "为直播带货主播提供实时AI耳机助手，自动推送话术建议、库存提醒、竞品对比与用户问题回复。降低主播培训成本，提升中小主播带货转化率，以工具订阅锁定长尾直播生态。", "urgency": "高", "first_step": "开发Chrome插件接入抖音/淘宝直播后台，联系5家MCN机构免费试用，收集真实场景反馈"}, {"title": "消费降级精选内容电商", "description": "聚焦「性价比最优解」场景，AI分析全网价格、评测与用户口碑，每日精选10个高性价比单品推送，配合内容种草与私域转化。对标什么值得买但更AI化、更垂直化，锁定消费降级心智。", "urgency": "中", "first_step": "搭建微信小程序每日推送10个精选单品，通过微信社群冷启动，目标首月积累1万关注用户"}]}, {"name": "加密货币 / Web3 / DeFi", "trend": "AI与Web3融合成新叙事主线，链上AI Agent经济与RWA（真实资产代币化）是2026年最强确定性方向。", "opportunities": [{"title": "链上AI Agent交易协议", "description": "构建允许AI Agent自主发起链上交易、签署合约的基础协议层。随着AI Agent经济兴起，Agent需要链上身份与支付能力，协议层可收取交易手续费，抢占AI经济基础设施先机。", "urgency": "高", "first_step": "基于EVM发布最简Agent钱包标准提案，联系3个头部AI Agent框架团队进行技术集成"}, {"title": "RWA合规发行SaaS平台", "description": "帮助国内企业将应收账款、仓单、版权等真实资产代币化上链，提供合规框架、智能合约模板与投资人对接服务。香港RWA政策持续开放，合规通道已打通，工具层空白巨大。", "urgency": "中", "first_step": "在香港注册合规实体，联合1家律所与1家持牌平台，完成首单应收账款RWA发行试点"}, {"title": "Web3用户AI增长工具", "description": "针对Web3项目方的核心痛点——冷启动与社区运营，提供AI驱动的链上用户画像分析、空投精准定向与社区舆情监控工具。Web3项目营销预算高，但工具层严重落后Web2水平。", "urgency": "中", "first_step": "接入以太坊/Solana链上数据，搭建用户画像MVP，向5个活跃项目方免费提供分析报告换取付费意向"}]}, {"name": "芯片/半导体", "trend": "中美芯片脱钩已从预期变为现实，国内算力自主化窗口加速打开，EDA工具、先进封装、国产GPU软件生态成最紧迫缺口。", "opportunities": [{"title": "国产GPU适配中间件平台", "description": "美国断供后大量企业持有国产GPU但缺乏CUDA生态替代，做一层兼容层中间件，让现有AI训练代码无缝迁移至寒武纪/昇腾/海光，降低迁移成本90%以上。", "urgency": "高", "first_step": "招募3名有CUDA和昇腾双栈经验的工程师，针对PyTorch典型训练脚本做迁移可行性Demo并找5家企业免费试用"}, {"title": "芯片出口合规SaaS工具", "description": "《出口管制现代化法》要求盟友150天对齐，芯片贸易合规窗口极短，中国半导体进出口企业急需自动化合规审查工具，覆盖物项分类、最终用户核查、申报文件生成全流程。", "urgency": "高", "first_step": "与3家半导体贸易协会合作，梳理当前出口管制高频合规痛点，出MVP版条款解读+物项自动分类工具"}]}, {"name": "机器人/具身智能", "trend": "具身智能硬件竞争白热化，软件侧数据飞轮与场景适配能力成真正护城河，垂直场景落地比通用机器人更快实现商业闭环。", "opportunities": [{"title": "工厂机器人场景数据标注平台", "description": "具身智能训练严重依赖高质量场景数据，工厂环境标注需专业知识，现有平台缺乏3D空间+操作序列的联合标注能力，做垂直于制造业机器人的专业数据标注与合成平台。", "urgency": "高", "first_step": "与1-2家具身智能创业公司签订数据服务合作协议，深入了解其数据标注需求后搭建MVP标注工具"}, {"title": "机器人远程运维SaaS平台", "description": "工厂部署机器人后运维成本高、故障响应慢，远程实时监控+AI故障诊断+预测性维护平台空缺，可做跨品牌机器人统一管理中台，降低企业运维人力成本。", "urgency": "中", "first_step": "选定1个垂直行业（如汽车零部件），免费为3家工厂接入现有机器人数据，跑通故障预测模型"}]}, {"name": "金融/金融科技", "trend": "地缘政治驱动贸易合规复杂度飙升，AI驱动的合规风控与智能投研成金融机构刚需。", "opportunities": [{"title": "跨境贸易AI合规风控系统", "description": "中美脱钩加剧跨境贸易合规复杂度，银行和贸易企业需实时识别制裁风险，AI自动完成交易对手筛查、货物管控判断及SAR报告生成。", "urgency": "高", "first_step": "与1家城商行合规部深度共创，聚焦出口管制场景做3个月POC验证"}, {"title": "中小企业AI财税智能助手", "description": "国内千万中小企业财税管理依赖人工，AI可做自动记账、发票核销、税务申报建议一体化产品，替代基础财务外包服务。", "urgency": "中", "first_step": "接入微信生态，做发票拍照自动记账小程序，1个月内获取1000名种子用户验证留存"}]}, {"name": "媒体/娱乐/内容", "trend": "AI视频模型能力快速迭代，内容生产平民化加速，垂直场景的AI内容工作流集成平台比单一模型更有商业价值。", "opportunities": [{"title": "品牌AI视频内容工厂", "description": "中小品牌缺乏视频内容团队，AI视频模型已可批量生产商品展示/广告素材，做「输入SKU输出视频素材」的一键服务平台。", "urgency": "高", "first_step": "接入即梦/可灵API，做淘宝/抖音商品主图视频自动生成工具，找100家商家免费试用"}, {"title": "垂直行业AI播客/短视频生成", "description": "财经、法律、医疗等专业内容创作门槛高，AI可将专业文档/报告自动转化为可听可看内容，服务知识付费和企业品牌传播需求。", "urgency": "中", "first_step": "选律所场景，做「法规解读自动转短视频」工具，联系10家律所免费试用收集反馈"}]}, {"name": "潮流/时尚/运动", "trend": "Z世代消费主权意识强，个性化定制与智能穿搭建议需求旺盛，AI可将专业造型服务平民化。", "opportunities": [{"title": "AI个人造型师订阅服务", "description": "传统造型师服务价格高昂，AI基于用户身型/肤色/场景偏好提供个性化穿搭方案，并直接对接购买链路，降低决策成本。", "urgency": "中", "first_step": "搭建微信小程序，接入视觉大模型做穿搭分析，邀请1000名种子用户测试并验证付费意愿"}, {"title": "运动装备AI选配与训练平台", "description": "运动人群快速增长但专业装备选择困难，AI基于运动目标/水平/体态推荐精准装备并提供个性化训练计划，打通器材电商变现。", "urgency": "低", "first_step": "聚焦跑步场景，做跑姿AI分析小程序，联系5个跑步社群做内测推广"}]}, {"name": "动漫/二次元/IP", "trend": "AI大幅降低二次元内容生产门槛，独立创作者崛起，IP孵化去中心化，但版权归属与分发模式亟待重构。", "opportunities": [{"title": "AI辅助独立漫画IP孵化平台", "description": "AI绘图工具让独立创作者可产出专业级漫画，平台提供创作工具+版权登记+IP商业化变现一体化服务，从创作端绑定优质IP。", "urgency": "中", "first_step": "在B站/微博招募100名独立漫画创作者，提供免费AI创作工具换取IP独家运营合作"}, {"title": "二次元虚拟偶像AI直播系统", "description": "AI实时驱动虚拟偶像做24小时直播，降低人工直播成本90%，支持多语言多场景，帮助中小MCN低成本运营虚拟IP资产。", "urgency": "高", "first_step": "搭建虚拟偶像直播MVP系统，找3家中小MCN免费试用1个月，验证互动率和打赏转化数据"}]}, {"name": "出行/交通", "trend": "造车新势力大洗牌后进入存量竞争，二手新能源车、充电基础设施运营和智能网联后装市场迎来机会窗口。", "opportunities": [{"title": "新能源二手车AI评估交易平台", "description": "威马等倒闭车企留下大量二手新能源车，消费者对电池健康状态缺乏评估手段，AI做电池SOH检测+残值评估+交易撮合，重建信任链。", "urgency": "高", "first_step": "与1-2家二手车平台合作，接入OBD设备做电池检测试点，积累100份真实评估数据训练模型"}, {"title": "充电桩智能运营管理SaaS", "description": "国内充电桩数量快速增长但运营效率低、故障率高，AI做充电桩实时监控、故障预警、动态电价优化，帮助运营商降本增收。", "urgency": "中", "first_step": "接触5家中小充电桩运营商，免费提供3个月故障监控工具，验证付费转化意愿"}]}, {"name": "能源/清洁能源", "trend": "换电赛道商业模式亟待重构，储能与虚拟电厂成新风口，AI调度是提升能源资产收益率的核心杠杆。", "opportunities": [{"title": "换电站轻资产运营赋能平台", "description": "奥动等自营换电持续亏损，轻资产加盟+AI调度模式可重构换电经济性，为加盟商提供选址评估、运营优化、设备监控一体化平台降低亏损风险。", "urgency": "中", "first_step": "调研10家亏损换电站运营痛点，建立选址收益预测模型并提供免费咨询服务建立信任"}, {"title": "工商业储能AI收益优化系统", "description": "工商业储能装机量快速增长，但大多数运营方缺乏专业调度能力，AI实时优化充放电策略可将储能年化收益提升20-40%，快速验证ROI。", "urgency": "高", "first_step": "选定1个工业园区，免费接入其储能系统做3个月收益优化实验，以数据说话获取首批付费客户"}]}, {"name": "医疗健康", "trend": "医疗AI从云端向院内本地化部署迁移，满足数据安全要求的同时降低使用门槛。", "opportunities": [{"title": "院内国产算力医疗AI适配套件", "description": "医院数据不出院要求+国产芯片采购政策双重驱动，做基于昇腾/海光的医疗影像AI本地部署套件，一键安装开箱即用。", "urgency": "高", "first_step": "与1家三甲医院影像科合作，在昇腾910B上完成肺结节检测模型适配并做临床验证"}]}, {"name": "农业/食品", "trend": "农业劳动力持续减少，AI+无人化农机渗透提速，精准农业数据服务需求初现。", "opportunities": [{"title": "农业AI病虫害智能诊断平台", "description": "农民识别病虫害依赖经验，误判导致农药滥用，手机拍照即可AI诊断并推荐精准用药方案，降低农药成本和环境污染。", "urgency": "中", "first_step": "收集10种主要作物、200种病虫害图像训练专项模型，在微信小程序上线并联系5家农资企业合作推广"}]}, {"name": "制造业/工业", "trend": "制造业数字化从ERP向AI质检、AI排产、预测性维护全面渗透，中小工厂是最大未开垦市场。", "opportunities": [{"title": "中小工厂AI质检视觉云平台", "description": "传统人工质检效率低且依赖经验，AI视觉检测精度高但部署成本令中小厂望而却步，做SaaS化视觉质检平台让中小厂低成本接入。", "urgency": "中", "first_step": "选1个标准化产品（如PCB板检测）做开箱即用标准套件，找工业园区招募10家试点企业"}]}, {"name": "房产/建筑", "trend": "新房市场萎缩，存量资产运营和旧改需求崛起，AI在建筑能耗优化和空间设计辅助领域开始规模化落地。", "opportunities": [{"title": "存量商业地产AI运营优化平台", "description": "大量空置商业地产亟需提升运营效率，AI分析客流/租户/能耗数据，输出招商策略和能耗优化方案，帮助物业公司降本增收。", "urgency": "低", "first_step": "与1家商业地产运营商合作，免费做3个月数据分析报告，以招商改善效果换取付费合同"}]}, {"name": "政策/监管/社会", "trend": "地缘政治驱动监管复杂度持续上升，政府和企业对合规自动化工具需求急迫，政务AI国产化成政策红利窗口。", "opportunities": [{"title": "政务AI知识库与文件处理平台", "description": "基层政务工作大量时间消耗在文件起草、政策检索、会议纪要上，基于国产大模型做本地化部署政务AI助手，满足数据安全要求。", "urgency": "高", "first_step": "与1家县级政府合作试点，部署国产大模型政务文件处理工具，3个月内完成可复制的实施方案"}]}]};
+
+(function() {
+  var KEY_STORE = 'ds_api_key';
+  var panel = document.getElementById('chat-panel');
+  var msgs = document.getElementById('chat-messages');
+  var input = document.getElementById('chat-input');
+  var sendBtn = document.getElementById('chat-send');
+  var history = [];
+
+  var setup = document.getElementById('chat-setup');
+  var keyInput = document.getElementById('key-input');
+  var chatMsgs = document.getElementById('chat-messages');
+  var chatSugg = document.getElementById('chat-suggestions');
+  var chatInputRow = document.querySelector('.chat-input-row');
+
+  function showSetup() {
+    setup.style.display = 'block';
+    chatMsgs.style.display = 'none';
+    chatSugg.style.display = 'none';
+    chatInputRow.style.display = 'none';
+  }
+
+  function showChat() {
+    setup.style.display = 'none';
+    chatMsgs.style.display = '';
+    chatSugg.style.display = '';
+    chatInputRow.style.display = '';
+  }
+
+  document.getElementById('chat-toggle').onclick = function() {
+    panel.classList.toggle('open');
+    if (panel.classList.contains('open')) {
+      if (!getKey()) { showSetup(); } else { showChat(); }
+    }
+  };
+  document.getElementById('chat-close').onclick = function() { panel.classList.remove('open'); };
+
+  document.getElementById('key-save').onclick = function() {
+    var k = keyInput.value.trim();
+    if (k) {
+      localStorage.setItem(KEY_STORE, k);
+      showChat();
+    }
+  };
+
+  document.getElementById('chat-settings-btn').onclick = function() {
+    if (setup.style.display === 'none' || setup.style.display === '') {
+      keyInput.value = getKey() || '';
+      showSetup();
+    } else {
+      showChat();
+    }
+  };
+
+  document.querySelectorAll('.chat-sugg').forEach(function(b) {
+    b.onclick = function() {
+      input.value = b.textContent.replace(/^[^\s]+\s/, '');
+      send();
+    };
+  });
+
+  input.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); }
+  });
+  sendBtn.onclick = send;
+
+  function getKey() { return localStorage.getItem(KEY_STORE); }
+
+  function addMsg(role, text, loading) {
+    var d = document.createElement('div');
+    d.className = 'chat-msg ' + (role === 'user' ? 'user' : 'ai');
+    var bubble = loading ? '<div class="chat-bubble loading">思考中…</div>' :
+      '<div class="chat-bubble">' + text.replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>') + '</div>';
+    d.innerHTML = '<div class="chat-avatar">' + (role==='user'?'👤':'🤖') + '</div>' + bubble;
+    msgs.appendChild(d);
+    msgs.scrollTop = msgs.scrollHeight;
+    return d;
+  }
+
+  function buildSystem() {
+    var r = window.__REPORT__;
+    var inds = (r.industries||[]).map(function(i) {
+      var opps = (i.opportunities||[]).map(function(o) {
+        return o.title + '（' + o.description + '，紧迫度:' + o.urgency + '，第一步:' + o.first_step + '）';
+      }).join('；');
+      return i.name + '——趋势:' + i.trend + '；机会:' + opps;
+    }).join('\n');
+    return '你是创业顾问AI，基于' + r.date + '的市场分析报告回答用户问题。\n\n报告摘要：' + r.summary + '\n\n各行业详情：\n' + inds + '\n\n请用中文回答，结合报告数据，给出具体可行的建议。';
+  }
+
+  function send() {
+    var text = input.value.trim();
+    if (!text) return;
+    var key = getKey();
+    if (!key) { showSetup(); return; }
+    input.value = '';
+    sendBtn.disabled = true;
+    addMsg('user', text);
+    history.push({'role':'user','content':text});
+    var placeholder = addMsg('ai', '', true);
+    var messages = [{'role':'system','content':buildSystem()}].concat(history);
+    fetch('https://api.deepseek.com/v1/chat/completions', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json','Authorization':'Bearer '+key},
+      body: JSON.stringify({model:'deepseek-chat',messages:messages,stream:true,max_tokens:1000})
+    }).then(function(resp) {
+      if(!resp.ok) throw new Error('API错误 '+resp.status);
+      var bubble = placeholder.querySelector('.chat-bubble');
+      bubble.className = 'chat-bubble';
+      bubble.textContent = '';
+      var full = '';
+      var reader = resp.body.getReader();
+      var dec = new TextDecoder();
+      function read() {
+        return reader.read().then(function(r) {
+          if(r.done) { history.push({'role':'assistant','content':full}); sendBtn.disabled=false; return; }
+          dec.decode(r.value).split('\n').forEach(function(line) {
+            line = line.replace(/^data: /,'').trim();
+            if(!line||line==='[DONE]') return;
+            try {
+              var d = JSON.parse(line).choices[0].delta.content;
+              if(d) { full+=d; bubble.textContent=full; msgs.scrollTop=msgs.scrollHeight; }
+            } catch(e) {}
+          });
+          return read();
+        });
+      }
+      return read();
+    }).catch(function(e) {
+      placeholder.querySelector('.chat-bubble').textContent = '出错了：'+e.message+'，请检查 API Key 是否正确。';
+      sendBtn.disabled = false;
+    });
+  }
+
+  // Initialize: hide setup by default
+  setup.style.display = 'none';
+})();
+
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('/rd-thoughts/sw.js');
+}
+if(typeof Chart !== 'undefined') {
+  document.querySelectorAll('[data-values]').forEach(function(c) {
+    var vals = JSON.parse(c.dataset.values);
+    var color = (c.closest('.industry-card') || {}).style && c.closest('.industry-card').style.borderLeftColor || '#6366f1';
+    new Chart(c, {
+      type: 'line',
+      data: {
+        labels: vals.map(function(_,i){ return i; }),
+        datasets: [{ data: vals, borderColor: color, borderWidth: 1.5,
+          fill: true, backgroundColor: 'rgba(99,102,241,0.07)',
+          pointRadius: 0, tension: 0.4 }]
+      },
+      options: {
+        responsive: false, animation: false,
+        plugins: { legend: { display: false }, tooltip: { enabled: false } },
+        scales: { x: { display: false }, y: { display: false, min: 0 } }
+      }
+    });
+  });
+}
+</script>
+</body>
+</html>
